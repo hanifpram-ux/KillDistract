@@ -23,6 +23,11 @@ const shapes = {
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" strokeWidth="2.6" />,
+  puzzle: <path d="M9.5 5.5a2.2 2.2 0 0 1 4.4 0V7H18v4.2h-1.2a2.3 2.3 0 0 0 0 4.6H18V20H6v-4.2h.8a2.3 2.3 0 0 0 0-4.6H6V7h3.5Z" />,
+  pin: <path d="M9 4h6M10 4v6l-3 4h10l-3-4V4M12 14v6" />,
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />,
+  arrow: <path d="M4 12h16M14 6l6 6-6 6" />,
+  folder: <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2.2 2.5h6.8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   globe: (
     <>

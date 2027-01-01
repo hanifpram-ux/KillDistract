@@ -13,11 +13,13 @@ A distraction blocker for Windows and macOS. It can block a whole site, or only 
 
 - **Parts of a site.** Checklists for YouTube, Instagram, TikTok, Facebook, Messenger, WhatsApp, X, Reddit, Telegram and Discord.
 - **Any other site.** Type its address to add it.
-- **Ads.** Ads, trackers, pop-ups, cookie notices and social buttons, each with its own switch, using AdGuard's filter lists. Video ads inside YouTube can still play.
+- **Ads.** Ads, trackers, pop-ups, cookie notices and social buttons, each with its own switch, using AdGuard's filter lists. On YouTube, AntDist also takes out the video ads; YouTube changes often, so one may still get through.
+- **A button in your browser.** It counts what was stopped on the page, turns ad blocking off for one site, and lets you hide anything else by clicking it.
 - **Desktop apps.** Chosen apps are closed while they are blocked.
 - **When you want it.** Always, only during a focus session, or at set days and hours.
 - **Notifications.** Silence a site's browser notifications always, or only while it is blocked.
 - **Focus timer.** Pomodoro and stopwatch, showing what is blocked right now.
+- **Always at hand.** An icon in the menu bar or system tray, and a small floating timer you can drag anywhere. It can open by itself when you log in.
 - **Strict mode.** Turning it off takes ten minutes, and active blocks cannot be loosened meanwhile.
 - **Insights.** Focus time and blocked visits for the week, kept on your computer.
 - **Six languages.** English, Indonesian, Chinese, Arabic, Spanish and Portuguese.
@@ -25,6 +27,10 @@ A distraction blocker for Windows and macOS. It can block a whole site, or only 
 ![The focus screen](marketing/screenshot-focus-en.png)
 
 ![Ad blocking](marketing/screenshot-ads-en.png)
+
+A blocked page says why it is blocked, when it opens again, and what still works:
+
+![The page shown in place of YouTube Shorts](marketing/screenshot-blocked-en.png)
 
 ## First launch
 
@@ -39,12 +45,25 @@ The Windows version passes its automated tests but has not been tried by hand on
 
 ## Connect the browser
 
-Websites are blocked by a small extension that the app installs on disk:
+Websites and ads are blocked by a small extension that the app puts on your disk. Choose **Connect your browser** at the bottom of the sidebar; the app shows these steps with pictures and tells you when the browser is connected.
 
-1. Open **Websites** in the app and choose to connect the browser.
-2. On the browser's extensions page, turn on developer mode and load the folder the app shows you.
+**Chrome, Edge, Brave, Vivaldi, Arc**
 
-It is written for Chrome, Edge and Brave, and has been tested in Chrome. Safari and Firefox are not supported. Removing the extension or quitting the app stops the blocking.
+1. Open `chrome://extensions` (`edge://extensions` in Edge, `brave://extensions` in Brave).
+2. Turn on **Developer mode**.
+3. Choose **Show folder** in the app and drag that folder onto the page. Leave the folder where it is.
+4. Click the puzzle piece in the toolbar and pin AntDist.
+
+**Firefox**
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on** and pick `manifest.json` in the folder the app shows you.
+
+Firefox removes the extension every time it closes, so repeat this when you open it again. It also has no count on the button, and no control over website notifications.
+
+Tested in Chrome and Firefox on a Mac; Edge, Brave, Vivaldi and Arc use the same extension as Chrome but have not been tried. Safari and Opera are not supported. Removing the extension stops the blocking of websites and ads; quitting the app stops desktop apps from being closed.
+
+**Updating from 0.1:** press the reload button on AntDist's card on the extensions page once. Later versions reload themselves.
 
 ## Build it
 
@@ -63,7 +82,7 @@ npm test
 npm run build && cd src-tauri && cargo test
 ```
 
-The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.1.0` to publish them as a release.
+The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.2.0` to publish them as a release.
 
 ## Where things are
 

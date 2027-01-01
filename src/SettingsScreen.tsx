@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Alert, PageTitle, Row, Stepper, Switch } from "./controls";
+import { Alert, Choice, PageTitle, Row, Stepper, Switch } from "./controls";
 import type { Settings, useBlocking } from "./useBlocking";
 import { errorText, LANGUAGES, t } from "./i18n";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-9">
+    <section className="mb-9 break-inside-avoid">
       <h2 className="mb-1 font-semibold">{title}</h2>
       {children}
     </section>
@@ -82,85 +82,108 @@ export function SettingsScreen({ blocking }: { blocking: ReturnType<typeof useBl
   );
 
   return (
-    <div className="max-w-[720px] px-9 pt-10 pb-12">
+    <div className="@container px-9 pt-10 pb-12">
       <PageTitle title={t("settings")} />
       <div className="mt-5 empty:hidden">{(error || loginError) && <Alert>{errorText((error ?? loginError)!)}</Alert>}</div>
 
-      <Group title={t("language")}>
-        <div role="radiogroup" aria-label={t("language")} className="flex flex-wrap gap-2 pt-2">
-          {[["system", t("systemLanguage")], ...LANGUAGES].map(([code, name]) => (
-            <button
-              key={code}
-              lang={code === "system" ? undefined : code}
-              role="radio"
-              aria-checked={settings.language === code}
-              onClick={() => change({ language: code })}
-              className={`h-9 rounded-full border px-4 text-sm transition-colors ${
-                settings.language === code ? "border-ink bg-ink text-black" : "border-line text-soft hover:border-white/40 hover:text-ink"
-              }`}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </Group>
-
-      <Group title={t("stayingHonest")}>
-        <StrictRow settings={settings} onChange={(strict) => change({ strict })} />
-        <Row label={t("openAtLogin")} hint={t("openAtLoginHint")}>
-          <Switch label={t("openAtLogin")} checked={atLogin} onChange={changeLogin} />
-        </Row>
-      </Group>
-
-      <Group title={t("focusSessions")}>
-        {minutes("focus", t("focus"))}
-        {minutes("shortBreak", t("shortBreak"))}
-        {minutes("longBreak", t("longBreak"))}
-        <Row label={t("sessionsBefore")}>
-          <Stepper
-            label={t("sessionsBefore")}
-            value={settings.focus.sessions}
-            step={1}
-            max={12}
-            onChange={(sessions) => changeFocus({ sessions })}
-          />
-        </Row>
-        <Row label={t("autoStart")} hint={t("autoStartHint")}>
-          <Switch
-            label={t("autoStart")}
-            checked={settings.focus.autoStart}
-            onChange={(autoStart) => changeFocus({ autoStart })}
-          />
-        </Row>
-        <Row label={t("sound")}>
-          <div className="flex items-center gap-4">
-            <button onClick={() => invoke("play_sound")} className={quiet}>
-              {t("listen")}
-            </button>
-            <Switch label={t("sound")} checked={settings.sound} onChange={(sound) => change({ sound })} />
+      <div className="mt-8 gap-x-14 @6xl:columns-2">
+        <Group title={t("language")}>
+          <div role="radiogroup" aria-label={t("language")} className="flex flex-wrap gap-2 pt-2">
+            {[["system", t("systemLanguage")], ...LANGUAGES].map(([code, name]) => (
+              <button
+                key={code}
+                lang={code === "system" ? undefined : code}
+                role="radio"
+                aria-checked={settings.language === code}
+                onClick={() => change({ language: code })}
+                className={`h-9 rounded-full border px-4 text-sm transition-colors ${
+                  settings.language === code ? "border-ink bg-ink text-black" : "border-line text-soft hover:border-white/40 hover:text-ink"
+                }`}
+              >
+                {name}
+              </button>
+            ))}
           </div>
-        </Row>
-      </Group>
+        </Group>
 
-      <Group title={t("blockedPage")}>
-        <label className="block pt-2">
-          <span className="text-sm font-normal text-soft">
-            {t("noteHint")}
-          </span>
-          <input
-            value={message ?? settings.message}
-            placeholder={t("notePlaceholder")}
-            maxLength={120}
-            onChange={(event) => setMessage(event.target.value)}
-            onBlur={() => {
-              if (message !== null && message.trim() !== settings.message) void change({ message });
-              setMessage(null);
-            }}
-            onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
-            className="mt-2.5 h-10 w-full rounded-full border border-line bg-black px-4 select-text placeholder:text-faint focus:border-white/60 focus:outline-none"
-          />
-        </label>
-      </Group>
+        <Group title={t("stayingHonest")}>
+          <StrictRow settings={settings} onChange={(strict) => change({ strict })} />
+        </Group>
+
+        <Group title={t("corner")}>
+          <Row label={t("openAtLogin")} hint={t("openAtLoginHint")}>
+            <Switch label={t("openAtLogin")} checked={atLogin} onChange={changeLogin} />
+          </Row>
+          <Row label={t("widget")} hint={t("widgetHint")}>
+            <Choice
+              label={t("widget")}
+              value={settings.widget}
+              options={[
+                { value: "off", label: t("widgetOff") },
+                { value: "focus", label: t("widgetFocus") },
+                { value: "always", label: t("widgetAlways") },
+              ]}
+              onChange={(widget) => change({ widget })}
+            />
+          </Row>
+          <Row
+            label={t("trayIcon")}
+            hint={t(navigator.userAgent.includes("Windows") ? "trayIconWindows" : "trayIconMac")}
+          >
+            {null}
+          </Row>
+        </Group>
+
+        <Group title={t("focusSessions")}>
+          {minutes("focus", t("focus"))}
+          {minutes("shortBreak", t("shortBreak"))}
+          {minutes("longBreak", t("longBreak"))}
+          <Row label={t("sessionsBefore")}>
+            <Stepper
+              label={t("sessionsBefore")}
+              value={settings.focus.sessions}
+              step={1}
+              max={12}
+              onChange={(sessions) => changeFocus({ sessions })}
+            />
+          </Row>
+          <Row label={t("autoStart")} hint={t("autoStartHint")}>
+            <Switch
+              label={t("autoStart")}
+              checked={settings.focus.autoStart}
+              onChange={(autoStart) => changeFocus({ autoStart })}
+            />
+          </Row>
+          <Row label={t("sound")}>
+            <div className="flex items-center gap-4">
+              <button onClick={() => invoke("play_sound")} className={quiet}>
+                {t("listen")}
+              </button>
+              <Switch label={t("sound")} checked={settings.sound} onChange={(sound) => change({ sound })} />
+            </div>
+          </Row>
+        </Group>
+
+        <Group title={t("blockedPage")}>
+          <label className="block pt-2">
+            <span className="text-sm font-normal text-soft">
+              {t("noteHint")}
+            </span>
+            <input
+              value={message ?? settings.message}
+              placeholder={t("notePlaceholder")}
+              maxLength={120}
+              onChange={(event) => setMessage(event.target.value)}
+              onBlur={() => {
+                if (message !== null && message.trim() !== settings.message) void change({ message });
+                setMessage(null);
+              }}
+              onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
+              className="mt-2.5 h-10 w-full rounded-xl border border-line bg-black px-4 select-text placeholder:text-faint focus:border-white/60 focus:outline-none"
+            />
+          </label>
+        </Group>
+      </div>
     </div>
   );
 }

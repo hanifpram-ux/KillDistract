@@ -82,12 +82,12 @@ export function RulesScreen({ kind, blocking, selectedId, onSelect, onConnect }:
                 }}
                 spellCheck={false}
                 autoCapitalize="off"
-                className="h-10 w-full rounded-full border border-line bg-black pe-10 ps-4 text-sm select-text placeholder:text-faint focus:border-white/60 focus:outline-none"
+                className="h-10 w-full rounded-xl border border-line bg-black pe-10 ps-4 text-sm select-text placeholder:text-faint focus:border-white/60 focus:outline-none"
               />
               <button
                 aria-label={t("addWebsite")}
                 disabled={!address.trim()}
-                className="absolute top-1 end-1 grid size-8 place-items-center rounded-full bg-ink text-black transition-opacity disabled:opacity-0"
+                className="absolute top-1 end-1 grid size-8 place-items-center rounded-lg bg-ink text-black transition-opacity disabled:opacity-0"
               >
                 <Icon name="plus" size={15} />
               </button>
@@ -95,7 +95,7 @@ export function RulesScreen({ kind, blocking, selectedId, onSelect, onConnect }:
           ) : (
             <button
               onClick={() => setPicking(true)}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-line text-sm transition-colors hover:border-white/40"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-line text-sm transition-colors hover:border-white/40"
             >
               <Icon name="plus" size={14} />
               {t("chooseApp")}
@@ -126,12 +126,12 @@ export function RulesScreen({ kind, blocking, selectedId, onSelect, onConnect }:
           />
         ) : (
           <>
-            {kind === "websites" && !status.browserConnected && (
+            {kind === "websites" && status.browsers.length === 0 && (
               <div className="flex items-center gap-4 border-b border-white/7 px-9 py-3 text-sm">
                 <span className="text-soft">{t("notConnected")}</span>
                 <button
                   onClick={onConnect}
-                  className="ms-auto h-8 shrink-0 rounded-full bg-ink px-4 font-semibold text-black hover:bg-white"
+                  className="ms-auto h-8 shrink-0 rounded-xl bg-ink px-4 font-semibold text-black hover:bg-white"
                 >
                   {t("connect")}
                 </button>

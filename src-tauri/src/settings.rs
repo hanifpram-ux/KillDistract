@@ -26,10 +26,21 @@ pub struct Settings {
     /// Shown on the page that replaces a blocked one.
     pub message: String,
     pub adblock: Adblock,
+    pub widget: Widget,
+}
+
+/// When the small floating window shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Widget {
+    Off,
+    #[default]
+    Focus,
+    Always,
 }
 
 /// Ad blocking in the browser. Off while no list is chosen.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Adblock {
     /// Ids from [`AD_LISTS`].
@@ -38,7 +49,38 @@ pub struct Adblock {
     allowed: Vec<String>,
 }
 
+impl Default for Adblock {
+    fn default() -> Self {
+        Self {
+            lists: AD_LISTS[..3].iter().map(|id| id.to_string()).collect(),
+            allowed: Vec::new(),
+        }
+    }
+}
+
 impl Adblock {
+    /// Blocks ads on one site, or leaves it alone.
+    pub fn set_site(&mut self, site: &str, on: bool) -> Result<(), String> {
+        let covers = |other: &String| {
+            site == other
+                || site
+                    .strip_suffix(other.as_str())
+                    .is_some_and(|rest| rest.ends_with('.'))
+        };
+        let mut next = self.clone();
+        next.allowed.retain(|other| !covers(other));
+        if !on {
+            next.allowed.push(site.to_string());
+        }
+        *self = next.cleaned()?;
+        Ok(())
+    }
+
+    /// Turns on the lists a new user gets.
+    pub fn turn_on(&mut self) {
+        self.lists = Self::default().lists;
+    }
+
     /// Drops what is unknown or repeated, and turns addresses into hosts.
     fn cleaned(self) -> Result<Self, String> {
         let lists = AD_LISTS
@@ -93,6 +135,7 @@ impl Default for Settings {
             quiet_focus: false,
             message: String::new(),
             adblock: Adblock::default(),
+            widget: Widget::default(),
         }
     }
 }
@@ -240,5 +283,18 @@ mod tests {
                 .is_err()
             );
         }
+    }
+
+    #[test]
+    fn a_site_is_left_alone_and_blocked_again() {
+        let mut adblock = Adblock::default();
+        adblock.set_site("news.example.com", false).unwrap();
+        adblock.set_site("example.com", false).unwrap();
+        adblock.set_site("example.com", false).unwrap();
+        assert_eq!(adblock.allowed, ["news.example.com", "example.com"]);
+        // The parent covers it too, so both have to go.
+        adblock.set_site("news.example.com", true).unwrap();
+        assert!(adblock.allowed.is_empty());
+        assert!(adblock.set_site("not a site", false).is_err());
     }
 }

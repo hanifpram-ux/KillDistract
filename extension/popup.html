@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AntDist</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-23.65 -97.16A100 100 0 0 1 23.65 -97.16L82.98 55.81A100 100 0 0 1 49.24 87.04L0 -42L-49.24 87.04A100 100 0 0 1 -82.98 55.81ZM-37.72 92.61A38 38 0 0 1 37.72 92.61A100 100 0 0 1 -37.72 92.61Z" /></svg>
+      <span id="site" dir="ltr">AntDist</span>
+    </header>
+    <main>
+      <!-- Shown until the app has been in touch once. -->
+      <p id="note">Open the AntDist app once to connect this extension.</p>
+      <div id="count" hidden><strong></strong><span></span></div>
+      <button id="turnOn" class="main" hidden></button>
+      <label id="switch" hidden><span></span><input type="checkbox" role="switch" /></label>
+      <button id="pick" hidden></button>
+      <button id="restore" hidden></button>
+    </main>
+    <button id="openApp" hidden></button>
+    <script src="adblock.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

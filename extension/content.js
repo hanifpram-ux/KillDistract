@@ -23,7 +23,7 @@
   function apply(state) {
     active = state?.active ?? [];
     check();
-    if (!adsHidden && state?.adblock?.lists.length) {
+    if (!adsHidden && state?.adblock.lists.length !== 0) {
       adsHidden = true;
       chrome.runtime.sendMessage({ hideAdsOn: location.hostname }).catch(() => {});
     }

@@ -1,73 +1,169 @@
+@font-face {
+  font-family: Inter;
+  src: url("inter.woff2");
+  font-weight: 100 900;
+}
+
 html {
   background: #000;
   color: #f7f5f2;
-  font: 500 16px/1.5 system-ui, sans-serif;
 }
 
 body {
+  /* Here, not on html: Chrome gives the body of extension pages a font of its own. */
+  font: 500 17px/1.55 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+header,
+main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 6vw, 72px);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 28px;
+  font-weight: 600;
+}
+
+#logo {
+  width: 22px;
+  fill: currentColor;
 }
 
 main {
-  min-height: 100vh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 20px;
-  text-align: center;
+  margin-block: auto;
+  padding-block: 12px 36px;
 }
 
-.disc {
-  width: min(320px, 70vw);
-  aspect-ratio: 1;
-  margin-bottom: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #010207;
-  box-shadow:
-    0 0 0 1.5px #fdfcfa,
-    0 0 50px 10px #f3e9dc99,
-    0 0 150px 40px #f3e9dc40;
+[hidden] {
+  display: none !important;
 }
 
 h1 {
   margin: 0;
-  padding: 0 32px;
-  font-size: 28px;
+  max-width: 17ch;
+  font-size: clamp(38px, 6vw, 68px);
   font-weight: 300;
-  line-height: 1.25;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+:lang(ar) h1 {
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 p {
   margin: 0;
+  max-width: 56ch;
   color: #a5a19c;
-}
-
-#message {
-  max-width: 34ch;
-  color: inherit;
-  font-size: 19px;
+  font-weight: 400;
 }
 
 p:empty {
   display: none;
 }
 
-a {
-  padding: 9px 20px;
-  border: 1px solid #ffffff8c;
-  border-radius: 99px;
+#why {
+  margin-top: 22px;
+}
+
+#until {
   color: inherit;
+  font-weight: 500;
+}
+
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+#actions > * {
+  height: 44px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff17;
+  color: inherit;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
-a:hover {
-  background: #ffffff14;
+#actions > :hover {
+  background: #ffffff26;
 }
 
-a:focus-visible {
+#actions > #open {
+  background: #f7f5f2;
+  color: #000;
+  font-weight: 600;
+}
+
+#actions > #open:hover {
+  background: #fff;
+}
+
+:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+#motivation {
+  margin-top: 44px;
+  max-width: 30ch;
+  color: inherit;
+  font-size: 25px;
+  font-weight: 300;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+#change {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* The day as a horizon: the sun is now, the bright line runs until the site opens. */
+#day {
+  display: block;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 1500px;
+  margin-inline: auto;
+}
+
+#day text {
+  fill: #76726d;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+#day .end text {
+  fill: #f7f5f2;
+}
+
+/* Too small to read on a narrow screen. */
+@media (width < 620px) {
+  #day text {
+    display: none;
+  }
 }

@@ -11,7 +11,7 @@ import { SettingsScreen } from "./SettingsScreen";
 import { Sidebar, type Page } from "./Sidebar";
 import { TimerScreen } from "./TimerScreen";
 import { coverage, hasDesktopApp, isDesktopApp, useBlocking, type Rule } from "./useBlocking";
-import { clockText, useTimer } from "./useTimer";
+import { clockText, dialProgress, useTimer } from "./useTimer";
 import { setLanguage, t } from "./i18n";
 
 export default function App() {
@@ -60,6 +60,7 @@ export default function App() {
         <Sidebar
           page={page as Page}
           onOpen={open}
+          progress={timer && timer.status !== "idle" ? dialProgress(timer) : undefined}
           notes={{
             focus: timer && timer.status !== "idle" && clockText(timer),
             websites: active.filter((rule) => !isDesktopApp(rule)).length || null,
@@ -67,7 +68,7 @@ export default function App() {
             apps: active.filter((rule) => hasDesktopApp(rule) && rule.closeApp).length || null,
           }}
           strict={settings?.strict ?? false}
-          browserConnected={status.browserConnected}
+          browsers={status.browsers}
           onConnect={() => open("browser")}
         />
       )}
@@ -110,7 +111,7 @@ export default function App() {
         {page === "insights" && <InsightsScreen blocking={blocking} />}
         {page === "settings" && <SettingsScreen blocking={blocking} />}
         {page === "browser" && (
-          <BrowserSetup connected={status.browserConnected} onDone={() => open("websites")} />
+          <BrowserSetup connected={status.browsers} />
         )}
       </main>
     </div>

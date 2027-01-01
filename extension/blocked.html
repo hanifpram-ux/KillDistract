@@ -2,16 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Blocked</title>
+    <meta name="viewport" content="width=device-width" />
+    <title>AntDist</title>
     <link rel="stylesheet" href="blocked.css" />
   </head>
   <body>
-    <main>
-      <div class="disc"><h1 id="title"></h1></div>
-      <p id="message"></p>
+    <header>
+      <svg id="logo" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M-23.65 -97.16A100 100 0 0 1 23.65 -97.16L82.98 55.81A100 100 0 0 1 49.24 87.04L0 -42L-49.24 87.04A100 100 0 0 1 -82.98 55.81ZM-37.72 92.61A38 38 0 0 1 37.72 92.61A100 100 0 0 1 -37.72 92.61Z" /></svg>
+      AntDist
+    </header>
+    <main hidden>
+      <h1 id="title"></h1>
+      <p id="why"></p>
       <p id="until"></p>
-      <a id="open" hidden></a>
+      <div id="actions">
+        <a id="open" hidden></a>
+        <button id="back" hidden></button>
+      </div>
+      <p id="motivation"></p>
+      <p id="change"></p>
     </main>
+    <svg id="day" viewBox="-500 0 1000 236" aria-hidden="true"></svg>
     <script src="match.js"></script>
     <script src="blocked.js"></script>
   </body>

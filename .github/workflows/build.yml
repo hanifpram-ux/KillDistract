@@ -10,6 +10,7 @@ permissions:
   contents: read
 
 jobs:
+  # A draft until every installer is in it, so the download links never break.
   release:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
@@ -21,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" ||
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "AntDist ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "AntDist ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
 
   build:
     needs: release
@@ -91,3 +92,14 @@ jobs:
             cp "$file" "$name"
             gh release upload "$GITHUB_REF_NAME" "$name" --clobber
           done
+
+  publish:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest

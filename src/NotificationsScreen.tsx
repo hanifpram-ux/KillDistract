@@ -15,7 +15,7 @@ export function NotificationsScreen({ blocking }: { blocking: ReturnType<typeof 
   if (!rules || !settings) return null;
 
   return (
-    <div className="max-w-[760px] px-9 pt-10 pb-10">
+    <div className="@container px-9 pt-10 pb-10">
       <PageTitle title={t("notifications")}>
         {t("notificationsHint")}
       </PageTitle>
@@ -39,26 +39,28 @@ export function NotificationsScreen({ blocking }: { blocking: ReturnType<typeof 
       </div>
 
       <h2 className="mt-8 mb-2 font-semibold">{t("byWebsite")}</h2>
-      {rules
-        .filter((rule) => !isDesktopApp(rule))
-        .map((rule) => (
-          <Row
-            key={rule.id}
-            label={
-              <span className="flex items-center gap-4">
-                <ServiceDisc rule={rule} active={status.activeIds.includes(rule.id)} size={32} />
-                <span className="truncate">{serviceOf(rule).name}</span>
-              </span>
-            }
-          >
-            <Choice
-              label={t("notificationsFrom", { name: serviceOf(rule).name })}
-              value={rule.notifications}
-              options={OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
-              onChange={(notifications) => blocking.save({ ...rule, notifications })}
-            />
-          </Row>
-        ))}
+      <div className="grid gap-x-14 @6xl:grid-cols-2">
+        {rules
+          .filter((rule) => !isDesktopApp(rule))
+          .map((rule) => (
+            <Row
+              key={rule.id}
+              label={
+                <span className="flex items-center gap-4">
+                  <ServiceDisc rule={rule} active={status.activeIds.includes(rule.id)} size={32} />
+                  <span className="truncate">{serviceOf(rule).name}</span>
+                </span>
+              }
+            >
+              <Choice
+                label={t("notificationsFrom", { name: serviceOf(rule).name })}
+                value={rule.notifications}
+                options={OPTIONS.map((option) => ({ ...option, label: t(option.label) }))}
+                onChange={(notifications) => blocking.save({ ...rule, notifications })}
+              />
+            </Row>
+          ))}
+      </div>
     </div>
   );
 }

@@ -5,7 +5,7 @@ const test = require("node:test");
 
 const extension = join(__dirname, "..", "extension");
 const read = (name) => readFileSync(join(extension, name), "utf8");
-const { adSelectors, isAllowed } = new Function(`${read("adblock.js")}; return { adSelectors, isAllowed };`)();
+const { adSelectors, isAllowed, allowing } = new Function(`${read("adblock.js")}; return { adSelectors, isAllowed, allowing };`)();
 
 const list = (parts) => ({ generic: [], specific: {}, except: {}, noGeneric: [], noHiding: [], ...parts });
 
@@ -42,4 +42,15 @@ test("every list in the manifest has both files, within Chrome's guaranteed quot
   assert.ok(total > 1000);
   const main = ["ads", "trackers", "popups", "cookies", "social"].map((id) => JSON.parse(read(`adblock/${id}.json`)).length);
   assert.ok(main.reduce((a, b) => a + b) <= 30_000);
+});
+
+test("one site is left alone and blocked again, as in the app", () => {
+  const both = allowing(allowing([], "news.example.com", true), "example.com", true);
+  assert.deepEqual(both, ["news.example.com", "example.com"]);
+  assert.deepEqual(allowing(both, "news.example.com", false), []);
+});
+
+test("the extension has the app's version, which it compares to reload itself", () => {
+  const app = readFileSync(join(__dirname, "../src-tauri/Cargo.toml"), "utf8");
+  assert.equal(JSON.parse(read("manifest.json")).version, app.match(/^version = "(.+)"$/m)[1]);
 });

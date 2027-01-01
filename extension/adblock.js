@@ -23,3 +23,12 @@ function adSelectors(lists, host) {
 }
 
 const isAllowed = (allowed, host) => allowed.some((site) => host === site || host.endsWith(`.${site}`));
+
+const siteOf = (host) => host.replace(/^www\./, "");
+
+/** The sites left alone, after changing that for one. */
+function allowing(allowed, site, allow) {
+  // Turning it back on also needs the parents gone, which would still cover it.
+  const others = allowed.filter((other) => !isAllowed([other], site));
+  return allow ? [...others, site] : others;
+}

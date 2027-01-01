@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "./icons";
 import { t, type TextKey } from "./i18n";
+import { Limb } from "./Limb";
 import { Logo } from "./Logo";
+import { BROWSER_NAMES, type Browser } from "./useBlocking";
 
 export type Page = "focus" | "websites" | "apps" | "ads" | "notifications" | "schedule" | "insights" | "settings";
 
@@ -22,16 +24,22 @@ const PAGES = [
 interface Props {
   page: Page;
   onOpen: (page: Page) => void;
+  /** How far the focus timer is, while one is under way. */
+  progress?: number;
   /** Short live facts beside an entry, such as the time left. */
   notes: Partial<Record<Page, ReactNode>>;
   strict: boolean;
-  browserConnected: boolean;
+  browsers: Browser[];
   onConnect: () => void;
 }
 
-export function Sidebar({ page, onOpen, notes, strict, browserConnected, onConnect }: Props) {
-  const look = (own: Page) =>
-    page === own ? "bg-ink text-black" : "bg-white/6 text-ink hover:bg-white/11";
+export function Sidebar({ page, onOpen, progress, notes, strict, browsers, onConnect }: Props) {
+  // The page in front has a bright sky; its name stands on the dark disc below.
+  const tile = (own: Page) =>
+    `group relative flex h-[92px] w-full flex-col justify-between overflow-hidden rounded-2xl p-2.5 text-start transition-colors after:pointer-events-none after:absolute after:inset-0 after:rounded-2xl after:ring-inset ${
+      page === own ? "bg-ink text-black after:ring-[1.5px] after:ring-ink" : "bg-white/7 text-ink hover:bg-white/12"
+    }`;
+  const name = (own: Page) => `relative w-full truncate text-[13px] ${page === own ? "text-ink" : ""}`;
   const current = (own: Page) => (page === own ? ("page" as const) : undefined);
 
   return (
@@ -42,14 +50,13 @@ export function Sidebar({ page, onOpen, notes, strict, browserConnected, onConne
       </p>
 
       <nav aria-label="AntDist" className="mt-1 flex flex-col gap-2">
-        <button
-          onClick={() => onOpen("focus")}
-          aria-current={current("focus")}
-          className={`flex h-[60px] items-center gap-3 rounded-2xl px-4 transition-colors ${look("focus")}`}
-        >
-          <Icon name="focus" size={20} />
-          {t("focus")}
-          <span className="ms-auto text-[22px] font-light tabular-nums">{notes.focus}</span>
+        <button onClick={() => onOpen("focus")} aria-current={current("focus")} className={tile("focus")}>
+          <Limb width={232} height={92} radius={640} lit={page === "focus"} progress={progress} />
+          <span className="relative flex w-full items-center justify-between">
+            <Icon name="focus" size={20} />
+            <span className="text-[22px] leading-none font-light tabular-nums">{notes.focus}</span>
+          </span>
+          <span className={name("focus")}>{t("focus")}</span>
         </button>
 
         <ul aria-label={t("block")} className="grid grid-cols-2 gap-2">
@@ -58,26 +65,27 @@ export function Sidebar({ page, onOpen, notes, strict, browserConnected, onConne
               <button
                 onClick={() => onOpen(own)}
                 aria-current={current(own)}
-                className={`flex h-[84px] w-full flex-col justify-between rounded-2xl p-2.5 text-start transition-colors ${look(own)}`}
+                className={tile(own)}
               >
-                <span className="flex w-full items-center justify-between">
+                <Limb width={112} height={92} radius={150} lit={page === own} />
+                <span className="relative flex w-full items-center justify-between">
                   <Icon name={icon} size={20} />
                   <span className="text-[22px] leading-none font-light tabular-nums">{notes[own]}</span>
                 </span>
-                <span className="w-full truncate text-[13px]">{t(own)}</span>
+                <span className={name(own)}>{t(own)}</span>
               </button>
             </li>
           ))}
         </ul>
 
-        <ul className="mt-2 flex flex-col">
+        <ul className="mt-2 flex flex-col gap-0.5">
           {PAGES.map(({ page: own, icon }) => (
             <li key={own}>
               <button
                 onClick={() => onOpen(own)}
                 aria-current={current(own)}
                 className={`flex h-10 w-full items-center gap-3 rounded-xl px-4 transition-colors ${
-                  page === own ? "bg-ink text-black" : "text-soft hover:text-ink"
+                  page === own ? "bg-ink text-black" : "text-soft hover:bg-white/7 hover:text-ink"
                 }`}
               >
                 <Icon name={icon} size={17} />
@@ -97,9 +105,13 @@ export function Sidebar({ page, onOpen, notes, strict, browserConnected, onConne
         )}
         <button onClick={onConnect} className="flex h-8 items-center gap-3 rounded-xl px-4 hover:text-ink">
           <span className="grid size-[15px] place-items-center">
-            <span className={`size-2 rounded-full ${browserConnected ? "bg-ink" : "border border-white/50"}`} />
+            <span className={`size-2 rounded-full ${browsers.length > 0 ? "bg-ink" : "border border-white/50"}`} />
           </span>
-          {browserConnected ? t("browserConnected") : t("connectBrowser")}
+          <span className="truncate">
+            {browsers.length > 0
+              ? t("browserConnected", { name: browsers.map((id) => BROWSER_NAMES[id]).join(", ") })
+              : t("connectBrowser")}
+          </span>
         </button>
       </div>
     </aside>

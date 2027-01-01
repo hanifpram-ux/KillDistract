@@ -1,18 +1,20 @@
 {
   "manifest_version": 3,
   "name": "AntDist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Blocks the sites, parts of sites and ads you choose in the AntDist app.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtvwv92w1gI5xR/I9sRW4O6eGJ0XHpmcp+enmsXk6vZ8gKe2gmrNFRkblz6e+jdSbj968mKo4/1qzgA4eJ4mFAPJZiP1Mk2Dv2A3m5FZfLhRhQrRANk3HtvRqDdRLgwE0IYu+gTGYR599waiBWFf9l+Re4NuBFIk7U4j3MhAe/dfPdXU0/AMQ4YJgzg9fYVVq7P6ffRyEH+u8ddx36hati3G8l8f1DpKTXvYX27C1C88/uopuSaG6LQ370qbkaqExNpDXRQk/d6l9N4MnKVQrtt+c6E4ErOHYHRiw3zOwVEtkrAdtDnwYeimJco5XaRpSV7H9jlBXArLr36LBuAbMOwIDAQAB",
-  "minimum_chrome_version": "111",
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": { "gecko": { "id": "antdist@extension", "strict_min_version": "128.0" } },
   "icons": { "128": "icon.png" },
-  "permissions": ["nativeMessaging", "storage", "alarms", "contentSettings", "scripting", "declarativeNetRequest"],
+  "action": { "default_title": "AntDist", "default_icon": "icon.png", "default_popup": "popup.html" },
+  "permissions": ["nativeMessaging", "storage", "alarms", "contentSettings", "scripting", "declarativeNetRequest", "declarativeNetRequestFeedback"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "declarative_net_request": {
     "rule_resources": [
-      { "id": "ads", "enabled": false, "path": "adblock/ads.json" },
-      { "id": "trackers", "enabled": false, "path": "adblock/trackers.json" },
-      { "id": "popups", "enabled": false, "path": "adblock/popups.json" },
+      { "id": "ads", "enabled": true, "path": "adblock/ads.json" },
+      { "id": "trackers", "enabled": true, "path": "adblock/trackers.json" },
+      { "id": "popups", "enabled": true, "path": "adblock/popups.json" },
       { "id": "cookies", "enabled": false, "path": "adblock/cookies.json" },
       { "id": "social", "enabled": false, "path": "adblock/social.json" },
       { "id": "id", "enabled": false, "path": "adblock/id.json" },
@@ -21,7 +23,7 @@
       { "id": "espt", "enabled": false, "path": "adblock/espt.json" }
     ]
   },
-  "background": { "service_worker": "background.js" },
+  "background": { "service_worker": "background.js", "scripts": ["adblock.js", "background.js"] },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],

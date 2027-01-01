@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Alert, PageTitle, Row, Switch } from "./controls";
+import { Alert, PageTitle, SwitchTile } from "./controls";
 import { Icon } from "./icons";
 import type { useBlocking } from "./useBlocking";
 import { errorText, t } from "./i18n";
@@ -27,9 +27,11 @@ export function AdsScreen({ blocking, onConnect }: Props) {
   const { lists, allowed } = settings.adblock;
   const save = (change: Partial<typeof settings.adblock>) =>
     blocking.saveSettings({ ...settings, adblock: { lists, allowed, ...change } });
-  const toggle = (id: string, label: string) => (
-    <Switch
+  const toggle = (id: string, label: string, hint?: string) => (
+    <SwitchTile
+      key={id}
       label={label}
+      hint={hint}
       checked={lists.includes(id)}
       onChange={(on) => save({ lists: on ? [...lists, id] : lists.filter((other) => other !== id) })}
     />
@@ -40,7 +42,7 @@ export function AdsScreen({ blocking, onConnect }: Props) {
   };
 
   return (
-    <div className="max-w-[760px] px-9 pt-10 pb-10">
+    <div className="@container px-9 pt-10 pb-10">
       <div className="flex items-start justify-between gap-6">
         <PageTitle title={t("ads")}>{t("adsHint")}</PageTitle>
         <button
@@ -52,7 +54,7 @@ export function AdsScreen({ blocking, onConnect }: Props) {
         </button>
       </div>
 
-      {!status.browserConnected && (
+      {status.browsers.length === 0 && (
         <div className="mt-6 flex items-center gap-4 rounded-2xl bg-white/6 py-3 ps-5 pe-3 text-sm">
           <span className="text-soft">{t("notConnected")}</span>
           <button onClick={onConnect} className="ms-auto h-8 shrink-0 rounded-xl bg-ink px-4 font-semibold text-black hover:bg-white">
@@ -61,24 +63,23 @@ export function AdsScreen({ blocking, onConnect }: Props) {
         </div>
       )}
 
-      <div className="mt-6">
-        {LISTS.map((id) => (
-          <Row key={id} label={t(`adList_${id}`)} hint={t(`adList_${id}Hint`)}>
-            {toggle(id, t(`adList_${id}`))}
-          </Row>
-        ))}
+      <div className="mt-7">
+        {/* Five tiles that fill their rows: three and two, or one and two and two. */}
+        <div className="grid grid-cols-6 gap-2">
+          {LISTS.map((id, i) => (
+            <div key={id} className={`grid ${i === 0 ? "col-span-6" : "col-span-3"} ${i < 3 ? "@3xl:col-span-2" : "@3xl:col-span-3"}`}>
+              {toggle(id, t(`adList_${id}`), t(`adList_${id}Hint`))}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <h2 className="mt-8 mb-1 font-semibold">{t("adsByLanguage")}</h2>
-      {BY_LANGUAGE.map(([id, name]) => (
-        <Row key={id} label={name}>
-          {toggle(id, name)}
-        </Row>
-      ))}
+      <h2 className="mt-9 mb-3 font-semibold">{t("adsByLanguage")}</h2>
+      <div className="grid grid-cols-2 gap-2 @3xl:grid-cols-4">{BY_LANGUAGE.map(([id, name]) => toggle(id, name))}</div>
 
-      <h2 className="mt-8 font-semibold">{t("adsAllowed")}</h2>
+      <h2 className="mt-9 font-semibold">{t("adsAllowed")}</h2>
       <p className="mt-0.5 text-sm font-normal text-soft">{t("adsAllowedHint")}</p>
-      <form onSubmit={allow} className="relative mt-4 max-w-[360px]">
+      <form onSubmit={allow} className="relative mt-4">
         <input
           aria-label={t("addWebsite")}
           placeholder={t("addWebsite")}

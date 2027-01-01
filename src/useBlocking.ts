@@ -40,6 +40,7 @@ export interface Settings {
   sound: boolean;
   quietFocus: boolean;
   message: string;
+  widget: "off" | "focus" | "always";
   adblock: {
     /** Names of files in extension/adblock. */
     lists: string[];
@@ -48,9 +49,14 @@ export interface Settings {
   };
 }
 
+/** Mirrors `BROWSERS` in src-tauri/src/store.rs. */
+export const BROWSER_NAMES = { chrome: "Chrome", edge: "Edge", brave: "Brave", firefox: "Firefox" };
+export type Browser = keyof typeof BROWSER_NAMES;
+
 interface Status {
   activeIds: string[];
-  browserConnected: boolean;
+  /** Browsers whose extension is running. */
+  browsers: Browser[];
   focusLocked: boolean;
 }
 
@@ -96,7 +102,7 @@ export function useBlocking() {
   const [settings, setSettings] = useState<Settings | null>(null);
   const [status, setStatus] = useState<Status>({
     activeIds: [],
-    browserConnected: false,
+    browsers: [],
     focusLocked: false,
   });
   const [error, setError] = useState<string | null>(null);
@@ -133,8 +139,14 @@ export function useBlocking() {
 
   useEffect(() => {
     const unlisten = listen<Status>("blocking-status", (event) => setStatus(event.payload));
-    void request<Blocking>("get_blocking", {}, (reply) => reply);
-    return () => void unlisten.then((stop) => stop());
+    const reload = () => void request<Blocking>("get_blocking", {}, (reply) => reply);
+    // Another window or the tray menu changed a setting.
+    const unlistenSettings = listen("settings-changed", reload);
+    reload();
+    return () => {
+      void unlisten.then((stop) => stop());
+      void unlistenSettings.then((stop) => stop());
+    };
   }, [request]);
 
   const add = async (command: string, args: Record<string, unknown>) =>

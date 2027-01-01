@@ -96,7 +96,7 @@ export function InsightsScreen({ blocking }: { blocking: ReturnType<typeof useBl
   });
 
   return (
-    <div className="max-w-[860px] px-9 pt-10 pb-10">
+    <div className="@container px-9 pt-10 pb-10">
       <PageTitle title={t("last7")} />
       <div className="mt-8 grid grid-cols-2 gap-12">
         <WeekBars

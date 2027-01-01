@@ -50,6 +50,32 @@ export function Switch(props: { label: string; checked: boolean; onChange: (chec
   );
 }
 
+/** One thing to turn on or off; the whole tile is the switch. */
+export function SwitchTile(props: { label: string; hint?: string; checked: boolean; onChange: (checked: boolean) => void }) {
+  return (
+    <button
+      role="switch"
+      aria-checked={props.checked}
+      onClick={() => props.onChange(!props.checked)}
+      className={`flex items-start gap-4 rounded-2xl border p-4 text-start transition-colors ${
+        props.checked ? "border-ink/70 bg-white/9" : "border-transparent bg-white/5 hover:bg-white/9"
+      }`}
+    >
+      <span className="min-w-0 flex-1">
+        <span className={`block ${props.checked ? "text-ink" : "text-soft"}`}>{props.label}</span>
+        {props.hint && <span className="mt-1 block text-sm font-normal text-soft">{props.hint}</span>}
+      </span>
+      <span
+        className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border ${
+          props.checked ? "border-ink bg-ink text-black" : "border-white/30 text-transparent"
+        }`}
+      >
+        <Icon name="check" size={12} />
+      </span>
+    </button>
+  );
+}
+
 export function Stepper(props: {
   label: string;
   value: number;

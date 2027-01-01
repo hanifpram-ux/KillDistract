@@ -47,6 +47,25 @@ pub struct Snapshot {
     cycle_length: u32,
 }
 
+impl Snapshot {
+    /// The time the clock shows, or `None` while nothing is under way.
+    pub fn clock(&self) -> Option<String> {
+        if self.status == Status::Idle {
+            return None;
+        }
+        let seconds = match self.total_ms {
+            Some(total) => total.saturating_sub(self.elapsed_ms).div_ceil(1000),
+            None => self.elapsed_ms / 1000,
+        };
+        let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+        Some(if hours > 0 {
+            format!("{hours}:{minutes:02}:{seconds:02}")
+        } else {
+            format!("{minutes:02}:{seconds:02}")
+        })
+    }
+}
+
 pub struct Timer {
     plan: FocusPlan,
     rev: u64,
@@ -95,6 +114,10 @@ impl Timer {
     /// Whether a timed focus session is counting down.
     pub fn in_focus_session(&self) -> bool {
         self.is_running() && self.mode == Mode::Pomodoro && self.phase == Phase::Focus
+    }
+
+    pub fn is_idle(&self) -> bool {
+        self.status == Status::Idle
     }
 
     pub fn is_running(&self) -> bool {

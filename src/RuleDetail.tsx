@@ -40,7 +40,7 @@ export function RuleDetail({ rule, active, onSave, onRemove }: Props) {
   };
 
   return (
-    <div className="@container max-w-[860px] px-9 pt-10 pb-10">
+    <div className="@container px-9 pt-10 pb-10">
       <header className="flex items-center gap-8">
         <ServiceDisc rule={rule} active={active} size={92} />
         <div className="min-w-0">

@@ -20,6 +20,10 @@ pub struct Locale {
 #[derive(Deserialize)]
 pub struct Tray {
     pub open: String,
+    pub start: String,
+    pub pause: String,
+    pub widget: String,
+    pub login: String,
     pub quit: String,
 }
 

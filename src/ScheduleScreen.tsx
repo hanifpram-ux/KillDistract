@@ -47,7 +47,7 @@ export function ScheduleScreen({ blocking, onOpen }: Props) {
   const focus = names("focus");
 
   return (
-    <div className="max-w-[960px] px-9 pt-10 pb-10">
+    <div className="@container px-9 pt-10 pb-10">
       <PageTitle title={t("yourWeek")}>{t("weekHint")}</PageTitle>
 
       {scheduled.length > 0 ? (

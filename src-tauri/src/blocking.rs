@@ -365,6 +365,8 @@ fn loosens(old: &Rule, new: Option<&Rule>, moment: Moment) -> bool {
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Enforcement {
+    /// Lets the extension see that its files were replaced.
+    version: &'static str,
     pub active: Vec<ActiveBlock>,
     /// Language of the blocked page, and its texts.
     language: &'static str,
@@ -394,6 +396,8 @@ pub struct ActiveBlock {
     exempt: Vec<String>,
     everything: bool,
     features: Vec<ActiveFeature>,
+    /// Which choice blocks it now, for the explanation on the blocked page.
+    when: When,
     /// Unix milliseconds; absent when there is no set end.
     until: Option<i64>,
 }
@@ -417,6 +421,7 @@ pub fn enforce(config: &Config, moment: Moment) -> Enforcement {
     let language = i18n::resolve(&config.settings.language);
     let locale = i18n::locale(language);
     let mut result = Enforcement {
+        version: env!("CARGO_PKG_VERSION"),
         language,
         page: locale.page.clone(),
         message: config.settings.message.clone(),
@@ -493,6 +498,7 @@ pub fn enforce(config: &Config, moment: Moment) -> Enforcement {
             matches: service.matches,
             exempt: service.exempt,
             everything: rule.everything,
+            when: rule.when,
             until,
         });
     }

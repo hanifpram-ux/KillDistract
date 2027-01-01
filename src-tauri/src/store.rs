@@ -15,7 +15,8 @@ use std::{
 const CONFIG: &str = "blocking.json";
 const FOCUS: &str = "focus-until";
 const JOURNAL: &str = "journal.tsv";
-const HEARTBEAT: &str = "browser-heartbeat";
+/// The browsers the extension can report. Each has its own heartbeat file.
+const BROWSERS: [&str; 4] = ["chrome", "edge", "brave", "firefox"];
 /// The helper beats every second; allow for a busy computer.
 const HEARTBEAT_TIMEOUT: Duration = Duration::from_secs(6);
 
@@ -30,7 +31,8 @@ pub fn dir() -> PathBuf {
 fn write(name: &str, content: &[u8]) -> io::Result<()> {
     let path = dir().join(name);
     fs::create_dir_all(dir())?;
-    let temporary = path.with_extension("tmp");
+    // The app and each browser's helper may write at the same moment.
+    let temporary = path.with_extension(format!("{}.tmp", std::process::id()));
     fs::write(&temporary, content)?;
     fs::rename(temporary, path)
 }
@@ -53,6 +55,19 @@ pub fn load_config() -> Config {
             Config::default()
         })
         .with_catalog()
+}
+
+/// As it is now, which may be newer than what the app holds. An error if
+/// nothing was ever saved.
+pub fn config_from_disk() -> io::Result<Config> {
+    let path = dir().join(CONFIG);
+    fs::metadata(&path)?;
+    read_config(&path).map(Config::with_catalog)
+}
+
+/// The same for a change made before anything was saved.
+pub fn config_or_default() -> io::Result<Config> {
+    read_config(&dir().join(CONFIG)).map(Config::with_catalog)
 }
 
 pub fn save_config(config: &Config) -> io::Result<()> {
@@ -107,12 +122,25 @@ pub fn enforcement_from_disk() -> io::Result<Enforcement> {
     ))
 }
 
-pub fn beat() -> io::Result<()> {
-    write(HEARTBEAT, b"")
+fn heartbeat(browser: &str) -> String {
+    format!("browser-heartbeat-{browser}")
 }
 
-pub fn browser_connected() -> bool {
-    fs::metadata(dir().join(HEARTBEAT))
-        .and_then(|m| m.modified())
-        .is_ok_and(|t| t.elapsed().is_ok_and(|age| age < HEARTBEAT_TIMEOUT))
+pub fn known_browser(name: &str) -> Option<&'static str> {
+    BROWSERS.into_iter().find(|known| *known == name)
+}
+
+pub fn beat(browser: &'static str) -> io::Result<()> {
+    write(&heartbeat(browser), b"")
+}
+
+pub fn connected_browsers() -> Vec<&'static str> {
+    BROWSERS
+        .into_iter()
+        .filter(|browser| {
+            fs::metadata(dir().join(heartbeat(browser)))
+                .and_then(|m| m.modified())
+                .is_ok_and(|t| t.elapsed().is_ok_and(|age| age < HEARTBEAT_TIMEOUT))
+        })
+        .collect()
 }
