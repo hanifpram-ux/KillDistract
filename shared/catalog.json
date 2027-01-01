@@ -72,7 +72,8 @@
     "id": "whatsapp", "name": "WhatsApp",
     "matches": [{ "host": "web.whatsapp.com" }],
     "features": [],
-    "macApps": ["net.whatsapp.WhatsApp"], "windowsApps": ["WhatsApp.exe", "WhatsApp.Root.exe"]
+    "macApps": ["net.whatsapp.WhatsApp"], "windowsApps": ["WhatsApp.exe", "WhatsApp.Root.exe"],
+    "linuxApps": ["com.rtosta.zapzap", "com.github.eneshecan.WhatsAppForLinux", "whatsapp-for-linux"]
   },
   {
     "id": "x", "name": "X",
@@ -102,12 +103,14 @@
     "id": "telegram", "name": "Telegram",
     "matches": [{ "host": "web.telegram.org" }],
     "features": [],
-    "macApps": ["ru.keepcoder.Telegram", "com.tdesktop.Telegram"], "windowsApps": ["Telegram.exe"]
+    "macApps": ["ru.keepcoder.Telegram", "com.tdesktop.Telegram"], "windowsApps": ["Telegram.exe"],
+    "linuxApps": ["org.telegram.desktop", "telegramdesktop", "telegram-desktop_telegram-desktop"]
   },
   {
     "id": "discord", "name": "Discord",
     "matches": [{ "host": "discord.com", "path": "^/(app|channels)" }],
     "features": [],
-    "macApps": ["com.hnc.Discord"], "windowsApps": ["Discord.exe"]
+    "macApps": ["com.hnc.Discord"], "windowsApps": ["Discord.exe"],
+    "linuxApps": ["discord", "com.discordapp.Discord", "discord_discord"]
   }
 ]

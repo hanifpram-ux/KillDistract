@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Alert, Choice, PageTitle, Row, Stepper, Switch } from "./controls";
 import type { Settings, useBlocking } from "./useBlocking";
+import { PLATFORM } from "./platform";
 import { errorText, LANGUAGES, t } from "./i18n";
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
@@ -126,10 +127,7 @@ export function SettingsScreen({ blocking }: { blocking: ReturnType<typeof useBl
               onChange={(widget) => change({ widget })}
             />
           </Row>
-          <Row
-            label={t("trayIcon")}
-            hint={t(navigator.userAgent.includes("Windows") ? "trayIconWindows" : "trayIconMac")}
-          >
+          <Row label={t("trayIcon")} hint={t(`trayIcon${PLATFORM}`)}>
             {null}
           </Row>
         </Group>

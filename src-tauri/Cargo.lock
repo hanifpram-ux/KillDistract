@@ -49,10 +49,11 @@ dependencies = [
 
 [[package]]
 name = "antdist"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "chrono",
  "dirs 7.0.0",
+ "libc",
  "objc2-app-kit",
  "objc2-foundation",
  "serde",

@@ -20,5 +20,17 @@ pub fn chime() {
     unsafe { MessageBeep(MB_ICONASTERISK) };
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
-pub fn chime() {}
+#[cfg(target_os = "linux")]
+pub fn chime() {
+    use std::{process::Command, thread};
+    const SOUND: &str = "/usr/share/sounds/freedesktop/stereo/complete.oga";
+    // Which player there is depends on the distribution; the first that works will do.
+    thread::spawn(|| {
+        ["pw-play", "paplay", "ogg123"].iter().any(|player| {
+            Command::new(player)
+                .arg(SOUND)
+                .output()
+                .is_ok_and(|o| o.status.success())
+        })
+    });
+}

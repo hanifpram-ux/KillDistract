@@ -42,6 +42,9 @@ pub struct Service {
     #[serde(default)]
     #[cfg_attr(not(windows), allow(dead_code))]
     windows_apps: Vec<String>,
+    #[serde(default)]
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    linux_apps: Vec<String>,
 }
 
 impl Service {
@@ -53,9 +56,9 @@ impl Service {
     fn apps(&self) -> &[String] {
         &self.windows_apps
     }
-    #[cfg(not(any(windows, target_os = "macos")))]
+    #[cfg(target_os = "linux")]
     fn apps(&self) -> &[String] {
-        &[]
+        &self.linux_apps
     }
 
     /// A website or desktop app the user added.
@@ -70,6 +73,7 @@ impl Service {
                 features: vec![],
                 mac_apps: vec![app.into()],
                 windows_apps: vec![app.into()],
+                linux_apps: vec![app.into()],
             };
         }
         let (host, path) = id.split_once('/').unwrap_or((id, ""));
@@ -85,6 +89,7 @@ impl Service {
             features: vec![],
             mac_apps: vec![],
             windows_apps: vec![],
+            linux_apps: vec![],
         }
     }
 }
@@ -411,7 +416,7 @@ pub struct Enforcement {
 #[derive(Clone, Debug, PartialEq)]
 pub struct CloseApp {
     pub rule_id: String,
-    /// Bundle id on macOS, file name on Windows.
+    /// As in [`crate::desktop_apps::App`].
     pub app: String,
 }
 
@@ -707,7 +712,6 @@ mod tests {
     }
 
     #[test]
-    #[cfg(any(windows, target_os = "macos"))]
     fn added_app_is_closed_while_blocked() {
         let mut c = Config::default();
         let id = c.add_app("com.example.Game", "Game".into());

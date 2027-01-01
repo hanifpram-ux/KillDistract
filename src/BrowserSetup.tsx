@@ -5,6 +5,7 @@ import { PageTitle } from "./controls";
 import { Icon } from "./icons";
 import { Logo } from "./Logo";
 import { BROWSER_NAMES, type Browser } from "./useBlocking";
+import { PLATFORM } from "./platform";
 import { errorText, t } from "./i18n";
 
 const TABS: { id: Browser | "others"; logo?: string }[] = [
@@ -20,7 +21,6 @@ const ADDRESS: Record<Browser, string> = {
   brave: "brave://extensions",
   firefox: "about:debugging#/runtime/this-firefox",
 };
-const WINDOWS = navigator.userAgent.includes("Windows");
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -225,8 +225,8 @@ export function BrowserSetup({ connected }: { connected: Browser[] }) {
                 <Step n={2} title={t("guideTemp")} hint={t("guideTempHint")}>
                   <TemporarySketch />
                 </Step>
-                <Step n={3} title={t("guideFile")} hint={t(WINDOWS ? "guideFileWindows" : "guideFileMac")}>
-                  {folder && <CopyButton text={`${folder}${WINDOWS ? "\\" : "/"}manifest.json`} label={t("copyLocation")} />}
+                <Step n={3} title={t("guideFile")} hint={t(`guideFile${PLATFORM}`)}>
+                  {folder && <CopyButton text={`${folder}${PLATFORM === "Windows" ? "\\" : "/"}manifest.json`} label={t("copyLocation")} />}
                 </Step>
               </>
             ) : (

@@ -1,5 +1,9 @@
 Block Shorts, keep YouTube. AntDist blocks whole sites, only the parts you choose, ads and desktop apps: always, while you focus, or on a schedule.
 
+**New in 0.3**
+
+- Linux, as a beta: an AppImage and a `.deb`.
+
 **New in 0.2**
 
 - A button in your browser: counts what was stopped, turns ad blocking off for one site, and hides whatever you click.
@@ -15,6 +19,7 @@ Already using 0.1? After installing, press the reload button on AntDist's card o
 
 - **Mac** (Intel and Apple silicon): `AntDist-mac.dmg`
 - **Windows**: `AntDist-windows-setup.exe`, or the `.msi`
+- **Linux** (64-bit, beta): `AntDist-linux.AppImage`, or the `.deb` for Ubuntu 22.04, Debian 12 and later
 
 **First launch**
 

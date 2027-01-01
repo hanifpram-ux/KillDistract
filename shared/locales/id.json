@@ -179,7 +179,9 @@
     "guidePin": "Sematkan AntDist di toolbar",
     "guidePinHint": "Klik ikon puzzle, lalu pin di samping AntDist. Ikonnya menghitung iklan yang dihentikan dan bisa mematikan pemblokiran untuk satu situs.",
     "guidePinFirefox": "Klik ikon puzzle, lalu roda gigi di samping AntDist, lalu Pin to Toolbar.",
-    "madeBy": "Dibuat oleh {name}"
+    "madeBy": "Dibuat oleh {name}",
+    "guideFileLinux": "Salin lokasinya. Di jendela file tekan Ctrl+L, tempel, lalu tekan Enter.",
+    "trayIconLinux": "AntDist tetap ada di bilah atas atau system tray. GNOME hanya menampilkannya dengan ekstensi AppIndicator. Tanpa itu, buka lagi AntDist dari menu aplikasi."
   },
   "errors": {
     "strictRule": "Mode ketat aktif, jadi aturan ini tidak bisa dilonggarkan selama memblokir.",

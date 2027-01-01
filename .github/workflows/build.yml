@@ -45,9 +45,20 @@ jobs:
             os: macos-latest
             args: --target universal-apple-darwin
             bundles: src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+          - name: linux
+            # The oldest there is, because programs do not run on a system older than the one they were built on.
+            os: ubuntu-22.04
+            args: --bundles deb,appimage
+            bundles: |
+              src-tauri/target/release/bundle/deb/*.deb
+              src-tauri/target/release/bundle/appimage/*.AppImage
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+      - if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -88,6 +99,8 @@ jobs:
               *.dmg) name=AntDist-mac.dmg ;;
               *-setup.exe) name=AntDist-windows-setup.exe ;;
               *.msi) name=AntDist-windows.msi ;;
+              *.deb) name=AntDist-linux.deb ;;
+              *.AppImage) name=AntDist-linux.AppImage ;;
             esac
             cp "$file" "$name"
             gh release upload "$GITHUB_REF_NAME" "$name" --clobber

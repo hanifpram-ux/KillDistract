@@ -179,7 +179,9 @@
     "guidePin": "Fixe o AntDist na barra de ferramentas",
     "guidePinHint": "Clique na peça de quebra-cabeça e depois no alfinete ao lado do AntDist. O ícone conta os anúncios bloqueados e desativa o bloqueio em um site.",
     "guidePinFirefox": "Clique na peça de quebra-cabeça, depois na engrenagem ao lado do AntDist e escolha fixar na barra.",
-    "madeBy": "Criado por {name}"
+    "madeBy": "Criado por {name}",
+    "guideFileLinux": "Copie o local. Na janela de arquivos, pressione Ctrl+L, cole e pressione Enter.",
+    "trayIconLinux": "O AntDist fica na barra superior ou na bandeja. O GNOME só o mostra com a extensão AppIndicator. Sem ela, abra o AntDist de novo pelo menu de aplicativos."
   },
   "errors": {
     "strictRule": "O modo rígido está ativo: não dá para afrouxar isto durante o bloqueio.",

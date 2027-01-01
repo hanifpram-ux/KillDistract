@@ -121,7 +121,7 @@ fn change_adblock(change: impl FnOnce(&mut Adblock) -> Result<(), String>) {
 
 /// Starts the app, or brings forward the one that runs.
 fn open_app() -> io::Result<()> {
-    let program = std::env::current_exe()?;
+    let program = program()?;
     // macOS opens the bundle, three levels above the program in it.
     let bundle = program
         .ancestors()
@@ -174,6 +174,15 @@ pub fn extension_dir() -> PathBuf {
     store::dir().join("extension")
 }
 
+/// The file to start this app with. An AppImage unpacks itself to a new place
+/// each time, so there it is the image.
+fn program() -> io::Result<PathBuf> {
+    match std::env::var_os("APPIMAGE") {
+        Some(image) if cfg!(target_os = "linux") => Ok(image.into()),
+        _ => std::env::current_exe(),
+    }
+}
+
 /// Writes the extension to disk and tells installed browsers how to reach us.
 /// The filter lists are too large for the program itself, so they come from
 /// `ad_lists`, a folder that ships beside it.
@@ -189,7 +198,7 @@ pub fn install(ad_lists: &Path) -> io::Result<()> {
     for (name, content) in EXTENSION_FILES {
         write_if_changed(&dir.join(name), content)?;
     }
-    let program = std::env::current_exe()?;
+    let program = program()?;
     let manifest = |allowed: &str, caller: &str| {
         serde_json::to_vec_pretty(&serde_json::json!({
             "name": HOST_NAME,
@@ -260,7 +269,28 @@ fn register(chromium: &[u8], firefox: &[u8]) -> io::Result<()> {
     Ok(())
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
-fn register(_chromium: &[u8], _firefox: &[u8]) -> io::Result<()> {
-    Err(io::ErrorKind::Unsupported.into())
+#[cfg(target_os = "linux")]
+fn register(chromium: &[u8], firefox: &[u8]) -> io::Result<()> {
+    const CHROMIUM: [&str; 6] = [
+        "google-chrome",
+        "google-chrome-beta",
+        "chromium",
+        "microsoft-edge",
+        "BraveSoftware/Brave-Browser",
+        "vivaldi",
+    ];
+    let config = dirs::config_dir().ok_or(io::ErrorKind::NotFound)?;
+    let home = dirs::home_dir().ok_or(io::ErrorKind::NotFound)?;
+    let file = format!("{HOST_NAME}.json");
+    for browser in CHROMIUM.map(|name| config.join(name)) {
+        if browser.is_dir() {
+            let hosts = browser.join("NativeMessagingHosts");
+            fs::create_dir_all(&hosts)?;
+            write_if_changed(&hosts.join(&file), chromium)?;
+        }
+    }
+    // Firefox looks here wherever it keeps its profiles.
+    let hosts = home.join(".mozilla/native-messaging-hosts");
+    fs::create_dir_all(&hosts)?;
+    write_if_changed(&hosts.join(&file), firefox)
 }

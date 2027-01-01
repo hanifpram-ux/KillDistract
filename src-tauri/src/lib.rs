@@ -304,6 +304,9 @@ fn show_main(app: AppHandle) {
 
 #[tauri::command]
 fn open_notification_settings(app: AppHandle) -> Result<(), String> {
+    if cfg!(target_os = "linux") {
+        return open_linux_notification_settings();
+    }
     let page = if cfg!(target_os = "macos") {
         "x-apple.systempreferences:com.apple.Notifications-Settings.extension"
     } else {
@@ -312,6 +315,26 @@ fn open_notification_settings(app: AppHandle) -> Result<(), String> {
     app.opener()
         .open_url(page, None::<&str>)
         .map_err(|e| failure("system", e))
+}
+
+/// Each desktop has its own settings app, and no address that works in all.
+fn open_linux_notification_settings() -> Result<(), String> {
+    [
+        ("gnome-control-center", "notifications"),
+        ("systemsettings", "kcm_notifications"),
+        ("systemsettings5", "kcm_notifications"),
+        ("cinnamon-settings", "notifications"),
+        ("xfce4-notifyd-config", ""),
+    ]
+    .iter()
+    .any(|(program, page)| {
+        std::process::Command::new(program)
+            .args(Some(page).filter(|page| !page.is_empty()))
+            .spawn()
+            .is_ok()
+    })
+    .then_some(())
+    .ok_or_else(|| "system".into())
 }
 
 /// Opens one of the maker's pages. The window can name them, not choose an address.
@@ -492,7 +515,10 @@ fn show_widget(app: &AppHandle, wanted: bool) -> tauri::Result<()> {
             let window = WebviewWindowBuilder::new(app, WIDGET, Default::default())
                 .title("AntDist")
                 .inner_size(width, height)
-                .resizable(false)
+                .min_inner_size(width, height)
+                .max_inner_size(width, height)
+                // GTK makes a window of fixed size as large as its content asks for.
+                .resizable(cfg!(target_os = "linux"))
                 .maximizable(false)
                 .decorations(false)
                 .transparent(true)
@@ -524,13 +550,13 @@ fn show_widget(app: &AppHandle, wanted: bool) -> tauri::Result<()> {
     }
 }
 
-/// The time beside the menu bar icon, or in its tooltip on Windows.
+/// The time beside the icon, or in its tooltip on Windows.
 fn show_time(app: &AppHandle, snapshot: &Snapshot) {
     let Some(tray) = app.tray_by_id(TRAY_ID) else {
         return;
     };
     let time = snapshot.clock();
-    let _ = if cfg!(target_os = "macos") {
+    let _ = if cfg!(not(windows)) {
         tray.set_title(time)
     } else {
         tray.set_tooltip(Some(

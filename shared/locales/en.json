@@ -179,7 +179,9 @@
     "guidePin": "Pin AntDist to the toolbar",
     "guidePinHint": "Click the puzzle piece, then the pin beside AntDist. The icon counts stopped ads and turns blocking off for one site.",
     "guidePinFirefox": "Click the puzzle piece, then the gear beside AntDist, then Pin to Toolbar.",
-    "madeBy": "Made by {name}"
+    "madeBy": "Made by {name}",
+    "guideFileLinux": "Copy its location. In the file window press Ctrl+L, paste, then press Enter.",
+    "trayIconLinux": "AntDist stays in the top bar or system tray. GNOME only shows it with the AppIndicator extension. Without it, open AntDist from the app menu again."
   },
   "errors": {
     "strictRule": "Strict mode is on, so you can't loosen this while it is blocking.",
