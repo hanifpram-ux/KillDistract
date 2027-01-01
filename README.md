@@ -1,6 +1,6 @@
-![Kill Distraction: block Shorts, keep YouTube](marketing/banner-wide-en.png)
+![AntDist: block Shorts, keep YouTube](marketing/banner-wide-en.png)
 
-# Kill Distraction
+# AntDist
 
 A distraction blocker for Windows and macOS. It can block a whole site, or only the part that eats your time: YouTube without Shorts, Instagram with nothing but messages.
 
@@ -8,6 +8,7 @@ A distraction blocker for Windows and macOS. It can block a whole site, or only 
 
 - **Parts of a site.** Checklists for YouTube, Instagram, TikTok, Facebook, Messenger, WhatsApp, X, Reddit, Telegram and Discord.
 - **Any other site.** Type its address to add it.
+- **Ads.** Ads, trackers, pop-ups, cookie notices and social buttons, each with its own switch, using AdGuard's filter lists. Video ads inside YouTube can still play.
 - **Desktop apps.** Chosen apps are closed while they are blocked.
 - **When you want it.** Always, only during a focus session, or at set days and hours.
 - **Notifications.** Silence a site's browser notifications always, or only while it is blocked.
@@ -17,6 +18,22 @@ A distraction blocker for Windows and macOS. It can block a whole site, or only 
 - **Six languages.** English, Indonesian, Chinese, Arabic, Spanish and Portuguese.
 
 ![The focus screen](marketing/screenshot-focus-en.png)
+
+![Ad blocking](marketing/screenshot-ads-en.png)
+
+## Download
+
+Get the installer from the [latest release](https://github.com/hanifpram-ux/AntDist/releases/latest):
+
+- **Mac** (Intel and Apple silicon): the `.dmg` file
+- **Windows**: the `-setup.exe` file, or the `.msi`
+
+The installers are not signed with a paid certificate yet, so the system warns you the first time:
+
+- **Mac**: open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
+- **Windows**: choose **More info**, then **Run anyway**.
+
+The Windows version passes its automated tests but has not been tried by hand on a Windows PC yet.
 
 ## Connect the browser
 
@@ -44,7 +61,7 @@ npm test
 npm run build && cd src-tauri && cargo test
 ```
 
-The **Build** workflow makes Windows and macOS installers on GitHub: open Actions, choose Build, then Run workflow. The installers are not signed yet, so both systems show a warning the first time they are opened.
+The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.1.0` to publish them as a release.
 
 ## Where things are
 
@@ -53,5 +70,6 @@ The **Build** workflow makes Windows and macOS installers on GitHub: open Action
 | `src/` | The window, in React |
 | `src-tauri/` | The Rust core: rules, timer, app blocking, browser link |
 | `extension/` | The browser extension |
+| `extension/adblock/` | AdGuard filter lists, under the GNU GPL v3; `scripts/adblock.mjs` updates them |
 | `shared/` | Site catalog and translations, used by all three |
 | `brand/`, `marketing/` | Logo, banners and screenshots |

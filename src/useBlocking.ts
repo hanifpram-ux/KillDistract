@@ -40,6 +40,12 @@ export interface Settings {
   sound: boolean;
   quietFocus: boolean;
   message: string;
+  adblock: {
+    /** Names of files in extension/adblock. */
+    lists: string[];
+    /** Hosts where nothing is removed. */
+    allowed: string[];
+  };
 }
 
 interface Status {

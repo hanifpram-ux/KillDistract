@@ -19,7 +19,7 @@
     "timerMode": "Timer mode",
     "until": "Until {time}",
     "paused": "Paused",
-    "immersion": "Immersion",
+    "immersion": "Full screen",
     "exit": "Exit",
     "reset": "Reset",
     "start": "Start",
@@ -132,7 +132,24 @@
     "language": "Language",
     "systemLanguage": "System",
     "less": "Less",
-    "increase": "More"
+    "increase": "More",
+    "ads": "Ads",
+    "adsHint": "Removes ads and other clutter in your connected browser, using AdGuard's filter lists. Reload open pages to see a change.",
+    "adsRecommended": "Use recommended",
+    "adList_ads": "Ads",
+    "adList_adsHint": "Banners and sponsored boxes. Video ads inside YouTube can still play.",
+    "adList_trackers": "Trackers",
+    "adList_trackersHint": "Code that follows you from site to site.",
+    "adList_popups": "Pop-ups and widgets",
+    "adList_popupsHint": "Newsletter boxes, app banners and chat bubbles.",
+    "adList_cookies": "Cookie notices",
+    "adList_cookiesHint": "A few sites need an answer to work. Allow those below.",
+    "adList_social": "Social buttons",
+    "adList_socialHint": "Like and share buttons on other sites.",
+    "adsByLanguage": "Extra lists by language",
+    "adsAllowed": "Sites left alone",
+    "adsAllowedHint": "Ads stay visible on these sites.",
+    "removeName": "Remove {name}"
   },
   "errors": {
     "strictRule": "Strict mode is on, so you can't loosen this while it is blocking.",
@@ -182,7 +199,7 @@
     "open": "Open {name}"
   },
   "tray": {
-    "open": "Open Kill Distraction",
+    "open": "Open AntDist",
     "quit": "Quit"
   }
 }

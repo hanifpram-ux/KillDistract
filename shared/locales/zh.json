@@ -132,7 +132,24 @@
     "language": "语言",
     "systemLanguage": "跟随系统",
     "less": "减少",
-    "increase": "增加"
+    "increase": "增加",
+    "ads": "广告",
+    "adsHint": "使用 AdGuard 过滤列表，在已连接的浏览器中移除广告和其他干扰内容。已打开的页面需要重新加载才能看到变化。",
+    "adsRecommended": "使用推荐设置",
+    "adList_ads": "广告",
+    "adList_adsHint": "横幅和赞助内容。YouTube 视频内的广告仍可能播放。",
+    "adList_trackers": "跟踪器",
+    "adList_trackersHint": "在不同网站之间跟踪您的代码。",
+    "adList_popups": "弹窗和小组件",
+    "adList_popupsHint": "订阅弹窗、应用横幅和聊天气泡。",
+    "adList_cookies": "Cookie 提示",
+    "adList_cookiesHint": "少数网站需要您作出选择才能使用，请在下方允许这些网站。",
+    "adList_social": "社交按钮",
+    "adList_socialHint": "其他网站上的点赞和分享按钮。",
+    "adsByLanguage": "按语言添加列表",
+    "adsAllowed": "不处理的网站",
+    "adsAllowedHint": "这些网站上的广告会保留。",
+    "removeName": "移除 {name}"
   },
   "errors": {
     "strictRule": "严格模式已开启，屏蔽期间无法放宽此规则。",
@@ -182,7 +199,7 @@
     "open": "打开{name}"
   },
   "tray": {
-    "open": "打开 Kill Distraction",
+    "open": "打开 AntDist",
     "quit": "退出"
   }
 }

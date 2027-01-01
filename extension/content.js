@@ -2,6 +2,7 @@
   const style = document.createElement("style");
   let active = [];
   let checked = "";
+  let adsHidden = false;
 
   function check() {
     checked = location.href;
@@ -22,6 +23,10 @@
   function apply(state) {
     active = state?.active ?? [];
     check();
+    if (!adsHidden && state?.adblock?.lists.length) {
+      adsHidden = true;
+      chrome.runtime.sendMessage({ hideAdsOn: location.hostname }).catch(() => {});
+    }
   }
 
   chrome.storage.local.get("state").then(({ state }) => apply(state));

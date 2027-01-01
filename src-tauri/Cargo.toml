@@ -1,13 +1,13 @@
 [package]
-name = "killdistract"
+name = "antdist"
 version = "0.1.0"
-description = "Focus timer that blocks distractions"
+description = "Blocks distractions: sites, parts of sites, ads and desktop apps"
 edition = "2024"
 
 [lib]
 # The `_lib` suffix avoids a name clash with the binary on Windows:
 # https://github.com/rust-lang/cargo/issues/8519
-name = "killdistract_lib"
+name = "antdist_lib"
 crate-type = ["rlib"]
 
 [build-dependencies]

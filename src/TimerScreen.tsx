@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { describeWhat } from "./describe";
-import { Dial } from "./Dial";
-import { Icon } from "./icons";
+import { Horizon } from "./Horizon";
+import { Icon, type IconName } from "./icons";
 import { ServiceDisc } from "./ServiceDisc";
 import { serviceOf, type Rule } from "./useBlocking";
 import { clockParts, clockText, dialProgress, endTime, type Mode, type TimerState, type useTimer } from "./useTimer";
@@ -27,32 +27,31 @@ function Clock({ timer }: { timer: TimerState }) {
 
   return (
     <div className="flex flex-col items-center">
-      <p className="text-sm text-soft">{t(pomodoro ? timer.phase : "stopwatch")}</p>
-      <p dir="ltr" role="timer" aria-label={clockText(timer)} className="relative mt-[0.03em] leading-none">
-        <span
-          className="block font-thin whitespace-nowrap"
-          style={{ fontSize: `calc(var(--disc) * ${main.length > 2 ? 0.25 : 0.4})` }}
-        >
-          {cells(main)}
-        </span>
-        <span
-          className="absolute bottom-[0.55em] left-full font-light whitespace-nowrap text-soft"
-          style={{ fontSize: "calc(var(--disc) * 0.085)" }}
-        >
+      <p className="text-soft">{t(pomodoro ? timer.phase : "stopwatch")}</p>
+      <p
+        dir="ltr"
+        role="timer"
+        aria-label={clockText(timer)}
+        className="relative my-[0.04em] text-[clamp(104px,21vh,230px)] leading-none font-thin"
+      >
+        <span className="block whitespace-nowrap">{cells(main)}</span>
+        <span className="absolute bottom-[0.55em] left-full text-[0.22em] font-light whitespace-nowrap text-soft">
           {cells(seconds)}
         </span>
       </p>
-      <p className="h-5 text-sm text-soft tabular-nums">
-        {ends ? t("until", { time: ends }) : timer.status === "paused" && t("paused")}
-      </p>
-      <div
-        role="img"
-        aria-label={t("sessionsProgress", { done: timer.cycleDone, total: timer.cycleLength })}
-        className={`mt-3.5 flex gap-[7px] ${pomodoro ? "" : "invisible"}`}
-      >
-        {Array.from({ length: timer.cycleLength }, (_, i) => (
-          <span key={i} className={`size-[5px] rounded-full ${i < timer.cycleDone ? "bg-ink" : "bg-white/25"}`} />
-        ))}
+      <div className="flex h-5 items-center gap-4 text-sm text-soft tabular-nums">
+        {(ends || timer.status === "paused") && <span>{ends ? t("until", { time: ends }) : t("paused")}</span>}
+        {pomodoro && (
+          <span
+            role="img"
+            aria-label={t("sessionsProgress", { done: timer.cycleDone, total: timer.cycleLength })}
+            className="flex gap-1"
+          >
+            {Array.from({ length: timer.cycleLength }, (_, i) => (
+              <span key={i} className={`h-[3px] w-5 rounded-full ${i < timer.cycleDone ? "bg-ink" : "bg-white/20"}`} />
+            ))}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -69,7 +68,7 @@ interface BlocksProps {
 function Blocks({ blocks, activeIds, title, onOpenRule, onChoose }: BlocksProps) {
   if (blocks.length === 0) {
     return (
-      <p className="text-sm font-normal text-soft">
+      <p className="pb-3 text-center text-sm font-normal text-soft">
         {t("nothingBlocked")}{" "}
         <button onClick={onChoose} className="font-medium text-ink underline decoration-white/40 underline-offset-4 hover:decoration-white">
           {t("chooseWhat")}
@@ -78,33 +77,50 @@ function Blocks({ blocks, activeIds, title, onOpenRule, onChoose }: BlocksProps)
     );
   }
   const shown = blocks.length > MAX_SHOWN ? blocks.slice(0, MAX_SHOWN - 1) : blocks;
+  const cell = "flex h-[52px] w-full items-center gap-3 rounded-xl px-2.5 text-start";
   return (
-    <section className="flex flex-col items-center">
-      <h2 className="text-sm text-soft">{title}</h2>
-      <ul className="mt-3.5 flex justify-center gap-1">
+    <section>
+      <h2 className="px-2.5 text-sm text-soft">{title}</h2>
+      <ul className="mt-2 grid grid-cols-3 gap-x-2">
         {shown.map((rule) => (
-          <li key={rule.id}>
+          <li key={rule.id} className="min-w-0">
             <button
               onClick={() => onOpenRule?.(rule)}
               disabled={!onOpenRule}
-              className="flex w-[104px] flex-col items-center rounded-xl px-1 py-1.5 text-center enabled:hover:bg-white/6"
+              className={`${cell} transition-colors enabled:hover:bg-white/6`}
             >
-              <ServiceDisc rule={rule} active={activeIds.includes(rule.id)} size={38} />
-              <span className="mt-2 w-full truncate text-[13px]">{serviceOf(rule).name}</span>
-              <span className="w-full truncate text-xs font-normal text-soft">{describeWhat(rule)}</span>
+              <ServiceDisc rule={rule} active={activeIds.includes(rule.id)} size={34} />
+              <span className="min-w-0">
+                <span className="block truncate text-sm">{serviceOf(rule).name}</span>
+                <span className="block truncate text-[13px] font-normal text-soft">{describeWhat(rule)}</span>
+              </span>
             </button>
           </li>
         ))}
         {shown.length < blocks.length && (
-          <li className="flex w-[72px] flex-col items-center pt-1.5">
-            <span className="grid size-[38px] place-items-center rounded-full border border-line text-sm text-soft">
-              +{blocks.length - shown.length}
-            </span>
-            <span className="mt-2 text-[13px] text-soft">{t("more")}</span>
+          <li className={`${cell} text-sm text-soft`}>
+            +{blocks.length - shown.length} {t("more")}
           </li>
         )}
       </ul>
     </section>
+  );
+}
+
+function Action(props: { icon: IconName; label: string; disabled: boolean; primary?: boolean; onClick: () => void }) {
+  return (
+    <button
+      onClick={props.onClick}
+      disabled={props.disabled}
+      className={`flex h-11 items-center gap-2.5 rounded-xl px-5 transition disabled:opacity-35 ${
+        props.primary
+          ? "min-w-[148px] justify-center bg-ink font-semibold text-black enabled:hover:bg-white enabled:active:scale-[0.98]"
+          : "text-soft enabled:hover:bg-white/7 enabled:hover:text-ink"
+      }`}
+    >
+      <Icon name={props.icon} size={16} />
+      {props.label}
+    </button>
   );
 }
 
@@ -141,16 +157,10 @@ export function TimerScreen({ control, blocks, activeIds, locked, onOpenRule, on
   const focusing = running && (!pomodoro || timer.phase === "focus");
   // During a break, only what is blocked regardless of focus still applies.
   const shown = focusing || !running ? blocks : blocks.filter((rule) => activeIds.includes(rule.id));
-  const sideButton =
-    "grid size-12 place-items-center rounded-full border border-line text-soft transition-colors enabled:hover:border-white/30 enabled:hover:text-ink disabled:opacity-35";
 
   return (
-    <div className="stage relative isolate flex h-full min-h-[640px] flex-col items-center overflow-hidden">
-      <div
-        role="group"
-        aria-label={t("timerMode")}
-        className="absolute top-4 flex rounded-full border border-white/10 bg-black/60 p-[3px] text-sm"
-      >
+    <div className="flex h-full min-h-[640px] flex-col overflow-hidden">
+      <div role="group" aria-label={t("timerMode")} className="flex h-[72px] shrink-0 items-center gap-6 px-8">
         {MODES.map(({ id, label }) => (
           <button
             key={id}
@@ -158,8 +168,8 @@ export function TimerScreen({ control, blocks, activeIds, locked, onOpenRule, on
             disabled={!idle}
             aria-pressed={timer.mode === id}
             title={idle ? undefined : t("resetFirst")}
-            className={`h-7 rounded-full px-4 transition-colors ${
-              timer.mode === id ? "bg-white/18 text-ink" : "text-soft enabled:hover:text-ink disabled:text-ink/40"
+            className={`text-[23px] font-light transition-colors ${
+              timer.mode === id ? "text-ink" : "text-faint enabled:hover:text-soft disabled:text-white/25"
             }`}
           >
             {t(label)}
@@ -167,35 +177,31 @@ export function TimerScreen({ control, blocks, activeIds, locked, onOpenRule, on
         ))}
       </div>
 
-      <Dial progress={dialProgress(timer)}>
-        <Clock timer={timer} />
-      </Dial>
-
-      <div className="mt-[4.2vh] flex items-center gap-8">
-        <button onClick={reset} disabled={idle || locked} aria-label={t("reset")} title={t("reset")} className={sideButton}>
-          <Icon name="reset" size={19} />
-        </button>
-        <button
-          onClick={toggle}
-          disabled={locked}
-          aria-label={t(running ? "pause" : "start")}
-          title={t(running ? "pause" : "start")}
-          className="grid size-[72px] place-items-center rounded-full bg-ink text-black transition enabled:hover:bg-white enabled:active:scale-95 disabled:opacity-35"
-        >
-          <Icon name={running ? "pause" : "play"} size={24} />
-        </button>
-        <button onClick={skip} disabled={!pomodoro || locked} aria-label={t("skip")} title={t("skip")} className={sideButton}>
-          <Icon name="skip" size={19} />
-        </button>
+      <div className="my-auto flex flex-col items-center">
+        <div className="w-full max-w-[140vh]">
+          <Horizon progress={dialProgress(timer)} />
+        </div>
+        <div className="relative -mt-[min(21%,29vh)]">
+          <Clock timer={timer} />
+        </div>
+        <div className="mt-[3.2vh] flex items-center gap-1.5">
+          <Action icon="reset" label={t("reset")} disabled={idle || locked} onClick={reset} />
+          <Action
+            primary
+            icon={running ? "pause" : "play"}
+            label={t(running ? "pause" : "start")}
+            disabled={locked}
+            onClick={toggle}
+          />
+          <Action icon="skip" label={t("skip")} disabled={!pomodoro || locked} onClick={skip} />
+        </div>
       </div>
 
-      <div className="mt-[3.4vh] px-4">
+      <div className="mx-auto w-full max-w-[1100px] shrink-0 px-5.5 pt-3 pb-5">
         <Blocks
           blocks={shown}
           activeIds={activeIds}
-          title={
-            t(locked ? "blockedStrict" : running ? "blockedNow" : "blockedWhileFocus")
-          }
+          title={t(locked ? "blockedStrict" : running ? "blockedNow" : "blockedWhileFocus")}
           onOpenRule={onOpenRule}
           onChoose={onChoose}
         />

@@ -132,7 +132,24 @@
     "language": "Idioma",
     "systemLanguage": "Do sistema",
     "less": "Menos",
-    "increase": "Mais"
+    "increase": "Mais",
+    "ads": "Anúncios",
+    "adsHint": "Remove anúncios e outros incômodos no navegador conectado, usando as listas do AdGuard. Recarregue as páginas abertas para ver a mudança.",
+    "adsRecommended": "Usar recomendado",
+    "adList_ads": "Anúncios",
+    "adList_adsHint": "Banners e blocos patrocinados. Anúncios em vídeo dentro do YouTube ainda podem aparecer.",
+    "adList_trackers": "Rastreadores",
+    "adList_trackersHint": "Código que segue você de um site para outro.",
+    "adList_popups": "Pop-ups e widgets",
+    "adList_popupsHint": "Caixas de assinatura, banners de apps e balões de chat.",
+    "adList_cookies": "Avisos de cookies",
+    "adList_cookiesHint": "Alguns sites precisam de uma resposta para funcionar. Permita-os abaixo.",
+    "adList_social": "Botões sociais",
+    "adList_socialHint": "Botões de curtir e compartilhar em outros sites.",
+    "adsByLanguage": "Listas extras por idioma",
+    "adsAllowed": "Sites sem alterações",
+    "adsAllowedHint": "Os anúncios continuam visíveis nesses sites.",
+    "removeName": "Remover {name}"
   },
   "errors": {
     "strictRule": "O modo rígido está ativo: não dá para afrouxar isto durante o bloqueio.",
@@ -182,7 +199,7 @@
     "open": "Abrir {name}"
   },
   "tray": {
-    "open": "Abrir Kill Distraction",
+    "open": "Abrir AntDist",
     "quit": "Sair"
   }
 }

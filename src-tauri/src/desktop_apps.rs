@@ -55,7 +55,7 @@ mod platform {
                     .and_then(|b| b.bundleIdentifier())
                     .map(|id| id.to_string());
                 if let (Some(id), Some(name)) = (id, path.file_stem())
-                    && id != "com.killdistract.app"
+                    && id != "com.antdist.app"
                 {
                     apps.push(App {
                         id,
@@ -108,7 +108,7 @@ mod platform {
         "control.exe",
         "mmc.exe",
         "update.exe",
-        "killdistract.exe",
+        "antdist.exe",
     ];
 
     pub fn installed() -> Vec<App> {

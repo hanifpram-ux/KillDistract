@@ -1,8 +1,8 @@
-/** The K: an eclipse crescent for the stem, two clock hands for the arms. */
+/** The A: two clock hands, with a disc rising between them as in an eclipse. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="-112.00 -100 200 200" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M1.54 -99.99A100 100 0 1 0 1.54 99.99A112 112 0 0 1 1.54 -99.99ZM-46 0L45.97 -88.81A100 100 0 0 1 76 -64.99L8.7 0L76 64.99A100 100 0 0 1 45.97 88.81Z" />
+    <svg viewBox="-100 -100 200 200" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M-23.65 -97.16A100 100 0 0 1 23.65 -97.16L82.98 55.81A100 100 0 0 1 49.24 87.04L0 -42L-49.24 87.04A100 100 0 0 1 -82.98 55.81ZM-37.72 92.61A38 38 0 0 1 37.72 92.61A100 100 0 0 1 -37.72 92.61Z" />
     </svg>
   );
 }

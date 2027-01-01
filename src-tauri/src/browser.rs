@@ -11,7 +11,7 @@ use std::{
     time::Duration,
 };
 
-const HOST_NAME: &str = "com.killdistract.host";
+const HOST_NAME: &str = "com.antdist.host";
 /// Fixed by the `key` in extension/manifest.json.
 const EXTENSION_ORIGIN: &str = "chrome-extension://hlhgghpbcpbkadjbdnphfpkcoinchbii/";
 
@@ -24,6 +24,7 @@ const EXTENSION_FILES: &[(&str, &[u8])] = &[
         "background.js",
         include_bytes!("../../extension/background.js"),
     ),
+    ("adblock.js", include_bytes!("../../extension/adblock.js")),
     ("match.js", include_bytes!("../../extension/match.js")),
     ("content.js", include_bytes!("../../extension/content.js")),
     (
@@ -98,15 +99,23 @@ pub fn extension_dir() -> PathBuf {
 }
 
 /// Writes the extension to disk and tells installed browsers how to reach us.
-pub fn install() -> io::Result<()> {
+/// The filter lists are too large for the program itself, so they come from
+/// `ad_lists`, a folder that ships beside it.
+pub fn install(ad_lists: &Path) -> io::Result<()> {
     let dir = extension_dir();
-    fs::create_dir_all(&dir)?;
+    fs::create_dir_all(dir.join("adblock"))?;
+    // First, because the manifest refers to them.
+    for file in fs::read_dir(ad_lists)? {
+        let file = file?;
+        let target = dir.join("adblock").join(file.file_name());
+        write_if_changed(&target, &fs::read(file.path())?)?;
+    }
     for (name, content) in EXTENSION_FILES {
         write_if_changed(&dir.join(name), content)?;
     }
     let manifest = serde_json::to_vec_pretty(&serde_json::json!({
         "name": HOST_NAME,
-        "description": "Kill Distraction",
+        "description": "AntDist",
         "path": std::env::current_exe()?,
         "type": "stdio",
         "allowed_origins": [EXTENSION_ORIGIN],

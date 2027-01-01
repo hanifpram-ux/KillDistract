@@ -30,13 +30,6 @@
   }
 }
 
-/* The disc and the gaps around it follow the window height, so the whole
-   column fits from the minimum window size up to fullscreen. */
-.stage {
-  --disc: clamp(300px, min(50vh, 56vw), 640px);
-  padding-top: max(72px, calc(36vh - var(--disc) / 2));
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

@@ -1,6 +1,6 @@
 name: Build
 
-# Run by hand or for a version tag: macOS minutes are expensive on private repositories.
+# A version tag such as v0.1.0 also publishes the installers as a release.
 on:
   workflow_dispatch:
   push:
@@ -10,7 +10,25 @@ permissions:
   contents: read
 
 jobs:
+  release:
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "AntDist ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+
   build:
+    needs: release
+    # The release job is skipped when there is no tag; build anyway.
+    if: ${{ !cancelled() && needs.release.result != 'failure' }}
+    permissions:
+      contents: write
     name: ${{ matrix.name }}
     strategy:
       fail-fast: false
@@ -52,6 +70,17 @@ jobs:
       - run: npm run tauri build -- ${{ matrix.args }}
       - uses: actions/upload-artifact@v7
         with:
-          name: kill-distraction-${{ matrix.name }}
+          name: antdist-${{ matrix.name }}
           path: ${{ matrix.bundles }}
           if-no-files-found: error
+      - name: Add to the release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLES: ${{ matrix.bundles }}
+        run: |
+          shopt -s nullglob
+          for pattern in $BUNDLES; do
+            gh release upload "$GITHUB_REF_NAME" $pattern --clobber
+          done

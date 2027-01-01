@@ -23,7 +23,7 @@ const HEARTBEAT_TIMEOUT: Duration = Duration::from_secs(6);
 pub fn dir() -> PathBuf {
     dirs::config_dir()
         .unwrap_or_else(std::env::temp_dir)
-        .join("com.killdistract.app")
+        .join("com.antdist.app")
 }
 
 /// Replaces the file in one step, so a reader never sees half of it.

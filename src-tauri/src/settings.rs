@@ -1,11 +1,15 @@
 //! Preferences, and the delay that makes strict mode mean something.
 
-use crate::i18n;
+use crate::{blocking::normalize_site, i18n};
 use serde::{Deserialize, Serialize};
 
 /// Long enough to outlast an impulse.
 pub const STRICT_OFF_DELAY_MS: i64 = 10 * 60 * 1000;
 const MAX_MESSAGE: usize = 120;
+/// The filter lists in extension/adblock.
+const AD_LISTS: [&str; 9] = [
+    "ads", "trackers", "popups", "cookies", "social", "id", "zh", "ar", "espt",
+];
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -21,6 +25,37 @@ pub struct Settings {
     pub quiet_focus: bool,
     /// Shown on the page that replaces a blocked one.
     pub message: String,
+    pub adblock: Adblock,
+}
+
+/// Ad blocking in the browser. Off while no list is chosen.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Adblock {
+    /// Ids from [`AD_LISTS`].
+    lists: Vec<String>,
+    /// Sites left alone.
+    allowed: Vec<String>,
+}
+
+impl Adblock {
+    /// Drops what is unknown or repeated, and turns addresses into hosts.
+    fn cleaned(self) -> Result<Self, String> {
+        let lists = AD_LISTS
+            .iter()
+            .filter(|known| self.lists.iter().any(|id| id == *known))
+            .map(|id| id.to_string())
+            .collect();
+        let mut allowed = Vec::new();
+        for address in &self.allowed {
+            let site = normalize_site(address).ok_or("badSite")?;
+            let host = site.split('/').next().unwrap_or(&site).to_string();
+            if !allowed.contains(&host) {
+                allowed.push(host);
+            }
+        }
+        Ok(Self { lists, allowed })
+    }
 }
 
 /// Minutes per phase, and sessions before the long break.
@@ -57,6 +92,7 @@ impl Default for Settings {
             sound: true,
             quiet_focus: false,
             message: String::new(),
+            adblock: Adblock::default(),
         }
     }
 }
@@ -89,6 +125,8 @@ impl Settings {
             next.language = i18n::SYSTEM.into();
         }
         next.message = next.message.trim().chars().take(MAX_MESSAGE).collect();
+
+        next.adblock = next.adblock.cleaned()?;
 
         next.strict_ends_at = None;
         if self.is_strict(now_ms) && !next.strict {
@@ -146,6 +184,32 @@ mod tests {
             ..on.clone()
         };
         assert!(on.change_to(forged, 1_000).unwrap().is_strict(2_000));
+    }
+
+    #[test]
+    fn ad_lists_and_allowed_sites_are_cleaned() {
+        let wanted = |lists: &[&str], allowed: &[&str]| Settings {
+            adblock: Adblock {
+                lists: lists.iter().map(|s| s.to_string()).collect(),
+                allowed: allowed.iter().map(|s| s.to_string()).collect(),
+            },
+            ..Settings::default()
+        };
+        let off = Settings::default();
+        assert_eq!(
+            off.change_to(
+                wanted(
+                    &["trackers", "nope", "ads", "ads"],
+                    &["https://www.Example.com/news", "example.com"]
+                ),
+                0
+            ),
+            Ok(wanted(&["ads", "trackers"], &["example.com"]))
+        );
+        assert_eq!(
+            off.change_to(wanted(&[], &["not a site"]), 0),
+            Err("badSite".into())
+        );
     }
 
     #[test]

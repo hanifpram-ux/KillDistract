@@ -132,7 +132,24 @@
     "language": "Bahasa",
     "systemLanguage": "Ikuti sistem",
     "less": "Kurangi",
-    "increase": "Tambah"
+    "increase": "Tambah",
+    "ads": "Iklan",
+    "adsHint": "Menghapus iklan dan gangguan lain di browser yang terhubung, memakai daftar filter AdGuard. Muat ulang halaman yang sudah terbuka untuk melihat perubahannya.",
+    "adsRecommended": "Pakai rekomendasi",
+    "adList_ads": "Iklan",
+    "adList_adsHint": "Banner dan kotak bersponsor. Iklan video di dalam YouTube masih bisa muncul.",
+    "adList_trackers": "Pelacak",
+    "adList_trackersHint": "Kode yang mengikuti Anda dari situs ke situs.",
+    "adList_popups": "Pop-up dan widget",
+    "adList_popupsHint": "Kotak langganan, banner aplikasi, dan gelembung obrolan.",
+    "adList_cookies": "Pemberitahuan cookie",
+    "adList_cookiesHint": "Sebagian kecil situs perlu dijawab agar berfungsi. Izinkan situs itu di bawah.",
+    "adList_social": "Tombol media sosial",
+    "adList_socialHint": "Tombol suka dan bagikan di situs lain.",
+    "adsByLanguage": "Daftar tambahan per bahasa",
+    "adsAllowed": "Situs yang dikecualikan",
+    "adsAllowedHint": "Iklan tetap tampil di situs-situs ini.",
+    "removeName": "Hapus {name}"
   },
   "errors": {
     "strictRule": "Mode ketat aktif, jadi aturan ini tidak bisa dilonggarkan selama memblokir.",
@@ -182,7 +199,7 @@
     "open": "Buka {name}"
   },
   "tray": {
-    "open": "Buka Kill Distraction",
+    "open": "Buka AntDist",
     "quit": "Keluar"
   }
 }

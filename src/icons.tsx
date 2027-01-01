@@ -42,6 +42,12 @@ const shapes = {
       <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5" strokeWidth="2.4" />
     </>
   ),
+  ads: (
+    <>
+      <path d="M8 3.5h8l4.5 4.5v8L16 20.5H8L3.5 16V8Z" />
+      <path d="M8 12h8" strokeWidth="2.4" />
+    </>
+  ),
   bell: <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15ZM10 21h4" />,
   schedule: (
     <>

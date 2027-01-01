@@ -2,7 +2,10 @@
 //! The app window, the desktop-app closer and the browser extension all use the
 //! result of [`enforce`], so they can never disagree.
 
-use crate::{i18n, settings::Settings};
+use crate::{
+    i18n,
+    settings::{Adblock, Settings},
+};
 use chrono::{Datelike, Days, NaiveDateTime, NaiveTime, Timelike};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::LazyLock};
@@ -277,7 +280,7 @@ impl Config {
 }
 
 /// `https://www.Example.com/news/?a=1` becomes `example.com/news`.
-fn normalize_site(input: &str) -> Option<String> {
+pub fn normalize_site(input: &str) -> Option<String> {
     let input = input.trim();
     let rest = input.split_once("://").map_or(input, |(_, rest)| rest);
     let rest = rest.split(['?', '#']).next()?;
@@ -370,6 +373,7 @@ pub struct Enforcement {
     pub message: String,
     /// Hosts whose browser notifications are off; `*` stands for all of them.
     pub muted_hosts: Vec<String>,
+    adblock: Adblock,
     /// Desktop apps to close. The extension has no use for them.
     #[serde(skip)]
     pub close_apps: Vec<CloseApp>,
@@ -416,6 +420,7 @@ pub fn enforce(config: &Config, moment: Moment) -> Enforcement {
         language,
         page: locale.page.clone(),
         message: config.settings.message.clone(),
+        adblock: config.settings.adblock.clone(),
         ..Enforcement::default()
     };
     // Whole seconds keep the end time identical from one call to the next.

@@ -23,6 +23,7 @@ use std::{
 use tauri::{
     AppHandle, Emitter, Manager, RunEvent, State, UserAttentionType, WindowEvent, Wry,
     menu::{Menu, MenuItem},
+    path::BaseDirectory,
     tray::TrayIconBuilder,
 };
 use tauri_plugin_autostart::ManagerExt;
@@ -294,10 +295,18 @@ fn installed_apps() -> Vec<desktop_apps::App> {
     desktop_apps::installed()
 }
 
+fn install_extension(app: &AppHandle) -> Result<(), String> {
+    let ad_lists = app
+        .path()
+        .resolve("adblock", BaseDirectory::Resource)
+        .map_err(|e| failure("extension", e))?;
+    browser::install(&ad_lists).map_err(|e| failure("extension", e))
+}
+
 /// Prepares the extension and shows its folder, ready to drag into the browser.
 #[tauri::command(async)]
 fn set_up_browser(app: AppHandle) -> Result<(), String> {
-    browser::install().map_err(|e| failure("extension", e))?;
+    install_extension(&app)?;
     app.opener()
         .reveal_item_in_dir(browser::extension_dir())
         .map_err(|e| failure("folder", e))
@@ -406,7 +415,7 @@ fn translate_tray(app: &AppHandle, shared: &Shared) -> tauri::Result<()> {
 
 fn build_tray(app: &AppHandle, shared: &Shared) -> tauri::Result<()> {
     let mut tray = TrayIconBuilder::with_id(TRAY_ID)
-        .tooltip("Kill Distraction")
+        .tooltip("AntDist")
         .menu(&tray_menu(app, shared)?)
         .on_menu_event(|app, event| match event.id.as_ref() {
             "open" => show_window(app),
@@ -469,7 +478,7 @@ pub fn run() {
             }
             // Once set up, keep the extension current and pointed at this copy.
             if browser::extension_dir().is_dir()
-                && let Err(error) = browser::install()
+                && let Err(error) = install_extension(app.handle())
             {
                 eprintln!("Could not update the extension: {error}");
             }
@@ -491,7 +500,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("error while building Kill Distraction")
+        .expect("error while building AntDist")
         .run(|_app, event| match event {
             RunEvent::Exit => {
                 let _ = store::save_focus(None);

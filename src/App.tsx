@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { AdsScreen } from "./AdsScreen";
 import { BrowserSetup } from "./BrowserSetup";
 import { Icon } from "./icons";
 import { InsightsScreen } from "./InsightsScreen";
@@ -62,6 +63,7 @@ export default function App() {
           notes={{
             focus: timer && timer.status !== "idle" && clockText(timer),
             websites: active.filter((rule) => !isDesktopApp(rule)).length || null,
+            ads: settings?.adblock.lists.length || null,
             apps: active.filter((rule) => hasDesktopApp(rule) && rule.closeApp).length || null,
           }}
           strict={settings?.strict ?? false}
@@ -82,10 +84,11 @@ export default function App() {
             />
             <button
               onClick={() => changeImmersion(!immersed)}
-              className="absolute top-4 end-5 flex h-8 items-center gap-2.5 rounded-full border border-line bg-black/50 px-3.5 text-sm transition-colors hover:border-white/30"
+              aria-label={t(immersed ? "exit" : "immersion")}
+              title={t(immersed ? "exit" : "immersion")}
+              className="absolute top-4.5 end-6 grid size-9 place-items-center rounded-xl text-soft transition-colors hover:bg-white/7 hover:text-ink"
             >
-              <Icon name={immersed ? "collapse" : "expand"} size={13} />
-              {t(immersed ? "exit" : "immersion")}
+              <Icon name={immersed ? "collapse" : "expand"} size={16} />
             </button>
           </>
         )}
@@ -99,6 +102,7 @@ export default function App() {
             onConnect={() => open("browser")}
           />
         )}
+        {page === "ads" && <AdsScreen blocking={blocking} onConnect={() => open("browser")} />}
         {page === "notifications" && <NotificationsScreen blocking={blocking} />}
         {page === "schedule" && (
           <ScheduleScreen blocking={blocking} onOpen={openRule} />
