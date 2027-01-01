@@ -178,7 +178,8 @@
     "blockedCount": "{n} diblokir",
     "guidePin": "Sematkan AntDist di toolbar",
     "guidePinHint": "Klik ikon puzzle, lalu pin di samping AntDist. Ikonnya menghitung iklan yang dihentikan dan bisa mematikan pemblokiran untuk satu situs.",
-    "guidePinFirefox": "Klik ikon puzzle, lalu roda gigi di samping AntDist, lalu Pin to Toolbar."
+    "guidePinFirefox": "Klik ikon puzzle, lalu roda gigi di samping AntDist, lalu Pin to Toolbar.",
+    "madeBy": "Dibuat oleh {name}"
   },
   "errors": {
     "strictRule": "Mode ketat aktif, jadi aturan ini tidak bisa dilonggarkan selama memblokir.",
@@ -205,7 +206,6 @@
     "Stories": "Stories",
     "Explore": "Jelajahi",
     "Messages": "Pesan",
-    "Profiles and posts": "Profil dan postingan",
     "Only messages": "Hanya pesan",
     "For You feed": "Untuk Anda",
     "Following and friends": "Mengikuti dan teman",
@@ -220,7 +220,10 @@
     "Notifications page": "Halaman notifikasi",
     "Popular and All": "Populer dan Semua",
     "Communities and posts": "Komunitas dan postingan",
-    "Only links I open": "Hanya tautan yang saya buka"
+    "Only links I open": "Hanya tautan yang saya buka",
+    "Posts": "Postingan",
+    "Profiles": "Profil",
+    "Also inside posts": "Juga di dalam postingan"
   },
   "page": {
     "blocked": "{what} diblokir",
@@ -250,7 +253,8 @@
     "pick_hide": "Sembunyikan",
     "pick_wider": "Lebih luas",
     "pick_narrower": "Lebih sempit",
-    "pick_cancel": "Batal"
+    "pick_cancel": "Batal",
+    "madeBy": "Dibuat oleh {name}"
   },
   "tray": {
     "open": "Buka AntDist",

@@ -82,7 +82,7 @@ npm test
 npm run build && cd src-tauri && cargo test
 ```
 
-The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.2.0` to publish them as a release.
+The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.2.1` to publish them as a release.
 
 ## Where things are
 
@@ -94,3 +94,7 @@ The **Build** workflow makes Windows and macOS installers on GitHub. Run it by h
 | `extension/adblock/` | AdGuard filter lists, under the GNU GPL v3; `scripts/adblock.mjs` updates them |
 | `shared/` | Site catalog and translations, used by all three |
 | `brand/`, `marketing/` | Logo, banners and screenshots |
+
+## Made by
+
+Hanif Pramono: [hanifprm.my.id](https://hanifprm.my.id), [GitHub](https://github.com/hanifpram-ux)

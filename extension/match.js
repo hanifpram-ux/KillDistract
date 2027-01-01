@@ -16,8 +16,26 @@ function findBlock(active, address, now = Date.now()) {
     if (service.everything) return { service, feature: null };
 
     const feature =
-      service.features.find((f) => f.paths.some(test)) ?? service.features.find((f) => f.rest);
+      // Two parts can share an address: a reel is also a video.
+      service.features.find((f) => f.blocked && f.paths.some(test)) ??
+      service.features.find((f) => f.paths.some(test)) ??
+      service.features.find((f) => f.rest);
     if (feature?.blocked) return { service, feature };
+  }
+  return null;
+}
+
+/** What only shows once the page is there, such as a video under the address of a post. */
+function findOnPage(active, address, page, now = Date.now()) {
+  const url = new URL(address);
+  for (const service of active) {
+    if (service.until && now >= service.until) continue;
+    if (!service.matches.some(({ host }) => url.hostname === host || url.hostname.endsWith(`.${host}`))) continue;
+    const feature = service.features.find(
+      ({ blocked, finds }) =>
+        blocked && finds?.paths.some((path) => new RegExp(path).test(url.pathname)) && page.querySelector(finds.selector),
+    );
+    if (feature) return { service, feature };
   }
   return null;
 }

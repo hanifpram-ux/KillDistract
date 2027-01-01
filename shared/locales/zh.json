@@ -178,7 +178,8 @@
     "blockedCount": "已屏蔽 {n} 项",
     "guidePin": "将 AntDist 固定到工具栏",
     "guidePinHint": "点击拼图图标，再点击 AntDist 旁的图钉。该图标会统计拦截的广告，也可为单个网站关闭屏蔽。",
-    "guidePinFirefox": "点击拼图图标，再点击 AntDist 旁的齿轮，然后选择“固定到工具栏”。"
+    "guidePinFirefox": "点击拼图图标，再点击 AntDist 旁的齿轮，然后选择“固定到工具栏”。",
+    "madeBy": "由 {name} 制作"
   },
   "errors": {
     "strictRule": "严格模式已开启，屏蔽期间无法放宽此规则。",
@@ -205,7 +206,6 @@
     "Stories": "快拍",
     "Explore": "探索",
     "Messages": "私信",
-    "Profiles and posts": "个人主页和帖子",
     "Only messages": "仅私信",
     "For You feed": "为你推荐",
     "Following and friends": "关注与好友",
@@ -220,7 +220,10 @@
     "Notifications page": "通知页面",
     "Popular and All": "热门与全部",
     "Communities and posts": "社区和帖子",
-    "Only links I open": "仅我打开的链接"
+    "Only links I open": "仅我打开的链接",
+    "Posts": "帖子",
+    "Profiles": "个人主页",
+    "Also inside posts": "也包括帖子中的视频"
   },
   "page": {
     "blocked": "{what} 已被屏蔽",
@@ -250,7 +253,8 @@
     "pick_hide": "隐藏",
     "pick_wider": "扩大",
     "pick_narrower": "缩小",
-    "pick_cancel": "取消"
+    "pick_cancel": "取消",
+    "madeBy": "由 {name} 制作"
   },
   "tray": {
     "open": "打开 AntDist",

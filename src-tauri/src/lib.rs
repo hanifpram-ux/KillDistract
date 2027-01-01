@@ -314,6 +314,25 @@ fn open_notification_settings(app: AppHandle) -> Result<(), String> {
         .map_err(|e| failure("system", e))
 }
 
+/// Opens one of the maker's pages. The window can name them, not choose an address.
+#[tauri::command]
+fn open_maker_page(app: AppHandle, page: MakerPage) -> Result<(), String> {
+    let address = match page {
+        MakerPage::Website => "https://hanifprm.my.id",
+        MakerPage::GitHub => "https://github.com/hanifpram-ux",
+    };
+    app.opener()
+        .open_url(address, None::<&str>)
+        .map_err(|e| failure("system", e))
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum MakerPage {
+    Website,
+    GitHub,
+}
+
 /// Async so that scanning the disk does not hold up the window.
 #[tauri::command(async)]
 fn installed_apps() -> Vec<desktop_apps::App> {
@@ -654,7 +673,8 @@ pub fn run() {
             installed_apps,
             set_up_browser,
             show_extension,
-            show_main
+            show_main,
+            open_maker_page
         ])
         .setup(move |app| {
             build_tray(app.handle(), &shared)?;

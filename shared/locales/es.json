@@ -178,7 +178,8 @@
     "blockedCount": "{n} bloqueados",
     "guidePin": "Fija AntDist en la barra de herramientas",
     "guidePinHint": "Haz clic en la pieza de puzle y luego en la chincheta junto a AntDist. El icono cuenta los anuncios detenidos y desactiva el bloqueo en un sitio.",
-    "guidePinFirefox": "Haz clic en la pieza de puzle, luego en el engranaje junto a AntDist y elige fijar en la barra."
+    "guidePinFirefox": "Haz clic en la pieza de puzle, luego en el engranaje junto a AntDist y elige fijar en la barra.",
+    "madeBy": "Creado por {name}"
   },
   "errors": {
     "strictRule": "El modo estricto está activo: no puedes suavizar esto mientras bloquea.",
@@ -205,7 +206,6 @@
     "Stories": "Historias",
     "Explore": "Explorar",
     "Messages": "Mensajes",
-    "Profiles and posts": "Perfiles y publicaciones",
     "Only messages": "Solo mensajes",
     "For You feed": "Para ti",
     "Following and friends": "Siguiendo y amigos",
@@ -220,7 +220,10 @@
     "Notifications page": "Página de notificaciones",
     "Popular and All": "Popular y Todo",
     "Communities and posts": "Comunidades y publicaciones",
-    "Only links I open": "Solo enlaces que abro"
+    "Only links I open": "Solo enlaces que abro",
+    "Posts": "Publicaciones",
+    "Profiles": "Perfiles",
+    "Also inside posts": "También en publicaciones"
   },
   "page": {
     "blocked": "{what}: bloqueado",
@@ -250,7 +253,8 @@
     "pick_hide": "Ocultar",
     "pick_wider": "Más grande",
     "pick_narrower": "Más pequeño",
-    "pick_cancel": "Cancelar"
+    "pick_cancel": "Cancelar",
+    "madeBy": "Creado por {name}"
   },
   "tray": {
     "open": "Abrir AntDist",

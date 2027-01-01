@@ -6,7 +6,7 @@ const catalog = require("../shared/catalog.json");
 
 // Extension scripts are plain scripts, not modules.
 const source = readFileSync(join(__dirname, "../extension/match.js"), "utf8");
-const { findBlock, hiddenSelectors } = new Function(`${source}; return { findBlock, hiddenSelectors };`)();
+const { findBlock, findOnPage, hiddenSelectors } = new Function(`${source}; return { findBlock, findOnPage, hiddenSelectors };`)();
 
 /** What the app would send with these features checked ("*" for everything). */
 function active(id, features, extra) {
@@ -51,6 +51,23 @@ test("Instagram with only messages", () => {
     blocked: ["https://www.instagram.com/", "https://www.instagram.com/reels/", "https://www.instagram.com/reel/x/", "https://www.instagram.com/someone/", "https://www.instagram.com/someone/reel/x/", "https://www.instagram.com/p/x/", "https://www.instagram.com/stories/a/1/", "https://www.instagram.com/explore/"],
     open: ["https://www.instagram.com/direct/inbox/", "https://www.instagram.com/direct/t/1/", "https://www.instagram.com/accounts/login/"],
   });
+});
+
+test("Instagram posts, and the videos in them", () => {
+  const post = "https://www.instagram.com/p/DhlJW7KuGsL/";
+  const open = ["https://www.instagram.com/", "https://www.instagram.com/someone/", "https://www.instagram.com/direct/t/1/"];
+  expect([active("instagram", ["posts"])], {
+    blocked: [post, "https://www.instagram.com/someone/p/x/"],
+    open: [...open, "https://www.instagram.com/reel/x/"],
+  });
+
+  const videos = [active("instagram", ["videos"])];
+  expect(videos, { blocked: ["https://www.instagram.com/reel/x/", "https://www.instagram.com/someone/reel/x/"], open: [...open, post] });
+  const page = (video) => ({ querySelector: () => video });
+  assert.equal(findOnPage(videos, post, page({}))?.feature.id, "videos");
+  assert.equal(findOnPage(videos, post, page(null)), null);
+  assert.equal(findOnPage(videos, "https://www.instagram.com/direct/t/1/", page({})), null);
+  assert.equal(findOnPage([active("instagram", ["reels"])], post, page({})), null);
 });
 
 test("TikTok with only messages", () => {

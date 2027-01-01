@@ -98,11 +98,19 @@ struct Feature {
     /// CSS selectors removed from pages that stay open.
     #[serde(default)]
     hide: Vec<String>,
+    /// Blocks a page for what is on it, when the address does not tell.
+    finds: Option<Finds>,
     /// Covers every path no other feature claims.
     #[serde(default)]
     rest: bool,
     /// Where to send someone who still has this part available.
     home: Option<String>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+struct Finds {
+    paths: Vec<String>,
+    selector: String,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -169,6 +177,22 @@ pub struct Rule {
 }
 
 impl Rule {
+    /// Instagram's "Profiles and posts" of version 0.1 is now several parts.
+    fn split_old_parts(&mut self) {
+        if self.id != "instagram" || !self.features.iter().any(|f| f == "profiles") {
+            return;
+        }
+        self.features.retain(|f| f != "profiles");
+        self.features.extend(["posts", "people"].map(String::from));
+        // Nothing with a video was open, as in "Only messages".
+        if ["feed", "reels"]
+            .iter()
+            .all(|f| self.features.iter().any(|own| own == f))
+        {
+            self.features.push("videos".into());
+        }
+    }
+
     fn new(id: &str, everything: bool) -> Self {
         Self {
             id: id.into(),
@@ -213,6 +237,9 @@ impl Config {
             )
             .collect();
         rules.append(&mut self.rules);
+        for rule in &mut rules {
+            rule.split_old_parts();
+        }
         Self { rules, ..self }
     }
 
@@ -404,9 +431,11 @@ pub struct ActiveBlock {
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 struct ActiveFeature {
+    id: String,
     label: String,
     paths: Vec<String>,
     hide: Vec<String>,
+    finds: Option<Finds>,
     rest: bool,
     home: Option<String>,
     blocked: bool,
@@ -489,6 +518,8 @@ pub fn enforce(config: &Config, moment: Moment) -> Enforcement {
                     label: locale.label(&f.label),
                     paths: f.paths,
                     hide: f.hide,
+                    finds: f.finds,
+                    id: f.id,
                     rest: f.rest,
                     home: f.home,
                 })
@@ -796,5 +827,26 @@ mod tests {
             .unwrap();
         assert_eq!(blocked.label, "Komentar");
         assert_eq!(result.page["open"], "Buka {name}");
+    }
+
+    #[test]
+    fn an_old_instagram_choice_blocks_the_same_as_before() {
+        let split = |features: &[&str]| {
+            let mut rule = Rule::new("instagram", false);
+            rule.features = features.iter().map(|f| f.to_string()).collect();
+            let config = Config {
+                rules: vec![rule],
+                ..Config::default()
+            };
+            let rules = config.with_catalog().rules;
+            let rule = rules.into_iter().find(|r| r.id == "instagram");
+            rule.unwrap().features
+        };
+        assert_eq!(split(&["profiles"]), ["posts", "people"]);
+        assert_eq!(
+            split(&["feed", "reels", "profiles"]),
+            ["feed", "reels", "posts", "people", "videos"]
+        );
+        assert_eq!(split(&["videos"]), ["videos"]);
     }
 }

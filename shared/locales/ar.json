@@ -178,7 +178,8 @@
     "blockedCount": "المحظور: {n}",
     "guidePin": "ثبّت AntDist في شريط الأدوات",
     "guidePinHint": "انقر قطعة الأحجية ثم الدبوس بجانب AntDist. تعدّ الأيقونة الإعلانات الموقوفة وتتيح إيقاف الحظر لموقع واحد.",
-    "guidePinFirefox": "انقر قطعة الأحجية ثم الترس بجانب AntDist ثم خيار التثبيت في شريط الأدوات."
+    "guidePinFirefox": "انقر قطعة الأحجية ثم الترس بجانب AntDist ثم خيار التثبيت في شريط الأدوات.",
+    "madeBy": "من تطوير {name}"
   },
   "errors": {
     "strictRule": "الوضع الصارم مفعّل، فلا يمكنك تخفيف هذه القاعدة أثناء الحظر.",
@@ -205,7 +206,6 @@
     "Stories": "القصص",
     "Explore": "استكشاف",
     "Messages": "الرسائل",
-    "Profiles and posts": "الملفات والمنشورات",
     "Only messages": "الرسائل فقط",
     "For You feed": "لك",
     "Following and friends": "المتابَعون والأصدقاء",
@@ -220,7 +220,10 @@
     "Notifications page": "صفحة الإشعارات",
     "Popular and All": "الشائع والكل",
     "Communities and posts": "المجتمعات والمنشورات",
-    "Only links I open": "الروابط التي أفتحها فقط"
+    "Only links I open": "الروابط التي أفتحها فقط",
+    "Posts": "المنشورات",
+    "Profiles": "الملفات الشخصية",
+    "Also inside posts": "حتى داخل المنشورات"
   },
   "page": {
     "blocked": "{what} محظور",
@@ -250,7 +253,8 @@
     "pick_hide": "إخفاء",
     "pick_wider": "أكبر",
     "pick_narrower": "أصغر",
-    "pick_cancel": "إلغاء"
+    "pick_cancel": "إلغاء",
+    "madeBy": "من تطوير {name}"
   },
   "tray": {
     "open": "فتح AntDist",

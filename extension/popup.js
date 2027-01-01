@@ -10,6 +10,7 @@ async function show() {
   const { page, language, adblock } = state;
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  $("madeBy").textContent = fill(page.madeBy, { name: "Hanif Pramono" });
   $("openApp").hidden = false;
   $("openApp").textContent = page.panelApp;
   $("openApp").onclick = () => send({ openApp: true }).then(() => close());

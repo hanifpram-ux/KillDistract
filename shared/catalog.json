@@ -20,12 +20,19 @@
     "features": [
       { "id": "feed", "label": "Home feed", "paths": ["^/(\\?.*)?$"] },
       { "id": "reels", "label": "Reels", "paths": ["^/reels?(/|$)", "^/[^/]+/reels?(/|$)"], "hide": ["a[href='/reels/']"] },
+      { "id": "posts", "label": "Posts", "paths": ["^/p/", "^/[^/]+/p/"] },
+      {
+        "id": "videos", "label": "Video", "hint": "Also inside posts",
+        "paths": ["^/reels?(/|$)", "^/[^/]+/reels?(/|$)", "^/tv(/|$)"],
+        "hide": ["article:has(video)"],
+        "finds": { "paths": ["^/p/", "^/[^/]+/p/"], "selector": "main video, [role='dialog'] video" }
+      },
       { "id": "stories", "label": "Stories", "paths": ["^/stories(/|$)"], "hide": ["a[href^='/stories/']"] },
       { "id": "explore", "label": "Explore", "paths": ["^/explore(/|$)"], "hide": ["a[href='/explore/']"] },
       { "id": "messages", "label": "Messages", "paths": ["^/direct(/|$)"], "home": "https://www.instagram.com/direct/inbox/" },
-      { "id": "profiles", "label": "Profiles and posts", "rest": true }
+      { "id": "people", "label": "Profiles", "rest": true }
     ],
-    "presets": [{ "label": "Only messages", "features": ["feed", "reels", "stories", "explore", "profiles"] }]
+    "presets": [{ "label": "Only messages", "features": ["feed", "reels", "posts", "videos", "stories", "explore", "people"] }]
   },
   {
     "id": "tiktok", "name": "TikTok",

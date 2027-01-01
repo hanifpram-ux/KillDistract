@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { invoke } from "@tauri-apps/api/core";
 import { Icon, type IconName } from "./icons";
 import { t, type TextKey } from "./i18n";
 import { Limb } from "./Limb";
@@ -113,6 +114,17 @@ export function Sidebar({ page, onOpen, progress, notes, strict, browsers, onCon
               : t("connectBrowser")}
           </span>
         </button>
+        <div className="mt-2 border-t border-white/8 px-4 pt-2.5 text-xs text-faint">
+          <p>{t("madeBy", { name: "Hanif Pramono" })}</p>
+          <p className="mt-0.5 flex gap-3">
+            <button onClick={() => invoke("open_maker_page", { page: "website" })} className="hover:text-ink">
+              hanifprm.my.id
+            </button>
+            <button onClick={() => invoke("open_maker_page", { page: "github" })} className="hover:text-ink">
+              GitHub
+            </button>
+          </p>
+        </div>
       </div>
     </aside>
   );

@@ -37,7 +37,28 @@ header {
   font-weight: 600;
 }
 
+small {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 2px 14px;
+  margin-inline-start: auto;
+  color: #76726d;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+small a {
+  color: #a5a19c;
+  text-decoration: none;
+}
+
+small a:hover {
+  color: #f7f5f2;
+}
+
 #logo {
+  flex-shrink: 0;
   width: 22px;
   fill: currentColor;
 }

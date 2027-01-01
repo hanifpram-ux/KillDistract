@@ -151,3 +151,28 @@ input:checked::after {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 8px;
+  padding: 10px 14px 0;
+  border-top: 1px solid #ffffff14;
+  color: #76726d;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+footer a {
+  color: #a5a19c;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #f7f5f2;
+}
+
+#madeBy:empty {
+  display: none;
+}

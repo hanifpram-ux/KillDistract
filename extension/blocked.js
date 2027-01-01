@@ -1,5 +1,6 @@
 const address = decodeURIComponent(location.search.slice(1));
 const isPage = /^https?:/.test(address);
+const [partOf, part] = location.hash.slice(1).split("/");
 const MOTIVATIONS = 6;
 const motivation = 1 + Math.floor(Math.random() * MOTIVATIONS);
 const MINUTE = 60_000;
@@ -8,9 +9,16 @@ const $ = (id) => document.getElementById(id);
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 let reported = false;
 
+/** What the page itself turned out to hold, as long as that is still blocked. */
+function foundThere(active) {
+  const service = active.find(({ id, until }) => id === partOf && !(until && Date.now() >= until));
+  const feature = service?.features.find(({ id, blocked }) => id === part && blocked);
+  return feature ? { service, feature } : null;
+}
+
 function render(state) {
   const active = state?.active ?? [];
-  const block = isPage && findBlock(active, address);
+  const block = isPage && (findBlock(active, address) ?? foundThere(active));
   if (!block) {
     // No longer blocked: go back to where the person was heading.
     if (isPage) location.replace(address);
@@ -35,6 +43,7 @@ function render(state) {
     .join(" ");
   $("until").textContent = service.until ? opensAgain(page, language, service.until) : "";
   $("motivation").textContent = state.message || page[`motivation${motivation}`];
+  $("madeBy").textContent = fill(page.madeBy, { name: "Hanif Pramono" });
   $("change").textContent = fill(page.change, { name: service.name });
 
   const allowed = feature && service.features.find((f) => f.home && !f.blocked);
