@@ -1,0 +1,180 @@
+//! Preferences, and the delay that makes strict mode mean something.
+
+use crate::i18n;
+use serde::{Deserialize, Serialize};
+
+/// Long enough to outlast an impulse.
+pub const STRICT_OFF_DELAY_MS: i64 = 10 * 60 * 1000;
+const MAX_MESSAGE: usize = 120;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Settings {
+    /// A language code, or "system".
+    pub language: String,
+    strict: bool,
+    /// Set while strict mode is on its way out. Unix milliseconds.
+    strict_ends_at: Option<i64>,
+    pub focus: FocusPlan,
+    pub sound: bool,
+    /// Turns off every website's notifications during focus.
+    pub quiet_focus: bool,
+    /// Shown on the page that replaces a blocked one.
+    pub message: String,
+}
+
+/// Minutes per phase, and sessions before the long break.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct FocusPlan {
+    pub focus: u32,
+    pub short_break: u32,
+    pub long_break: u32,
+    pub sessions: u32,
+    /// Starts the next phase without waiting for a click.
+    pub auto_start: bool,
+}
+
+impl Default for FocusPlan {
+    fn default() -> Self {
+        Self {
+            focus: 25,
+            short_break: 5,
+            long_break: 15,
+            sessions: 4,
+            auto_start: false,
+        }
+    }
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            language: i18n::SYSTEM.into(),
+            strict: false,
+            strict_ends_at: None,
+            focus: FocusPlan::default(),
+            sound: true,
+            quiet_focus: false,
+            message: String::new(),
+        }
+    }
+}
+
+impl Settings {
+    pub fn is_strict(&self, now_ms: i64) -> bool {
+        self.strict && self.strict_ends_at.is_none_or(|end| now_ms < end)
+    }
+
+    /// The settings as they stand, with a finished countdown turned into "off".
+    pub fn current(mut self, now_ms: i64) -> Self {
+        if !self.is_strict(now_ms) {
+            self.strict = false;
+            self.strict_ends_at = None;
+        }
+        self
+    }
+
+    /// Checks `next` and works out what strict mode does with it. Errors are
+    /// keys in the "errors" section of the translations.
+    pub fn change_to(&self, mut next: Self, now_ms: i64) -> Result<Self, String> {
+        let plan = next.focus;
+        let minutes_ok = [plan.focus, plan.short_break, plan.long_break]
+            .iter()
+            .all(|m| (1..=180).contains(m));
+        if !minutes_ok || !(1..=12).contains(&plan.sessions) {
+            return Err("badPlan".into());
+        }
+        if !i18n::is_choice(&next.language) {
+            next.language = i18n::SYSTEM.into();
+        }
+        next.message = next.message.trim().chars().take(MAX_MESSAGE).collect();
+
+        next.strict_ends_at = None;
+        if self.is_strict(now_ms) && !next.strict {
+            next.strict = true;
+            next.strict_ends_at = self.strict_ends_at.or(Some(now_ms + STRICT_OFF_DELAY_MS));
+        }
+        Ok(next)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn strict_mode_turns_off_only_after_the_delay() {
+        let off = Settings::default();
+        let on = off
+            .change_to(
+                Settings {
+                    strict: true,
+                    ..off.clone()
+                },
+                0,
+            )
+            .unwrap();
+        assert!(on.is_strict(0));
+
+        let leaving = on.change_to(off.clone(), 1_000).unwrap();
+        let end = 1_000 + STRICT_OFF_DELAY_MS;
+        assert!(leaving.is_strict(end - 1) && !leaving.is_strict(end));
+        // Asking again neither restarts nor shortens the wait.
+        assert_eq!(
+            leaving
+                .change_to(off.clone(), 5_000)
+                .unwrap()
+                .strict_ends_at,
+            Some(end)
+        );
+        assert_eq!(leaving.clone().current(end), off);
+
+        let kept = leaving.change_to(on.clone(), 5_000).unwrap();
+        assert_eq!(kept.strict_ends_at, None);
+        assert!(kept.is_strict(end));
+    }
+
+    #[test]
+    fn a_forged_end_time_is_ignored() {
+        let on = Settings {
+            strict: true,
+            ..Settings::default()
+        };
+        let forged = Settings {
+            strict_ends_at: Some(1),
+            ..on.clone()
+        };
+        assert!(on.change_to(forged, 1_000).unwrap().is_strict(2_000));
+    }
+
+    #[test]
+    fn out_of_range_plans_are_refused() {
+        let s = Settings::default();
+        for plan in [
+            FocusPlan {
+                focus: 0,
+                ..s.focus
+            },
+            FocusPlan {
+                long_break: 181,
+                ..s.focus
+            },
+            FocusPlan {
+                sessions: 0,
+                ..s.focus
+            },
+        ] {
+            assert!(
+                s.change_to(
+                    Settings {
+                        focus: plan,
+                        ..s.clone()
+                    },
+                    0
+                )
+                .is_err()
+            );
+        }
+    }
+}

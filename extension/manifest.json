@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Kill Distraction",
+  "version": "0.1.0",
+  "description": "Blocks the sites and parts of sites you choose in the Kill Distraction app.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtvwv92w1gI5xR/I9sRW4O6eGJ0XHpmcp+enmsXk6vZ8gKe2gmrNFRkblz6e+jdSbj968mKo4/1qzgA4eJ4mFAPJZiP1Mk2Dv2A3m5FZfLhRhQrRANk3HtvRqDdRLgwE0IYu+gTGYR599waiBWFf9l+Re4NuBFIk7U4j3MhAe/dfPdXU0/AMQ4YJgzg9fYVVq7P6ffRyEH+u8ddx36hati3G8l8f1DpKTXvYX27C1C88/uopuSaG6LQ370qbkaqExNpDXRQk/d6l9N4MnKVQrtt+c6E4ErOHYHRiw3zOwVEtkrAdtDnwYeimJco5XaRpSV7H9jlBXArLr36LBuAbMOwIDAQAB",
+  "minimum_chrome_version": "111",
+  "icons": { "128": "icon.png" },
+  "permissions": ["nativeMessaging", "storage", "alarms", "contentSettings", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["match.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["blocked.html"], "matches": ["http://*/*", "https://*/*"] }
+  ]
+}

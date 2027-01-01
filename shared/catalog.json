@@ -1,0 +1,106 @@
+[
+  {
+    "id": "youtube", "name": "YouTube",
+    "matches": [{ "host": "youtube.com" }, { "host": "youtu.be" }],
+    "exempt": ["^/(account|signin|premium|paid_memberships)"],
+    "features": [
+      { "id": "shorts", "label": "Shorts", "paths": ["^/shorts(/|$)", "^/feed/shorts"],
+        "hide": ["ytd-reel-shelf-renderer", "ytd-rich-shelf-renderer[is-shorts]", "grid-shelf-view-model:has(a[href^='/shorts/'])", "ytd-guide-entry-renderer:has(a[title='Shorts'])", "ytd-mini-guide-entry-renderer:has(a[title='Shorts'])", "ytd-mini-guide-entry-renderer:has(a[href^='/shorts/'])", "ytd-video-renderer:has(a[href^='/shorts/'])", "ytd-rich-item-renderer:has(a[href^='/shorts/'])"] },
+      { "id": "home", "label": "Home feed", "hint": "Search still works", "hide": ["ytd-browse[page-subtype='home'] #primary"] },
+      { "id": "related", "label": "Suggested videos", "hide": ["ytd-watch-flexy #related", ".ytp-endscreen-content", ".ytp-ce-element", ".ytp-fullscreen-grid"] },
+      { "id": "comments", "label": "Comments", "hide": ["ytd-comments", "ytd-engagement-panel-section-list-renderer[target-id='engagement-panel-comments-section']"] },
+      { "id": "live", "label": "Live chat", "hide": ["ytd-live-chat-frame", "#chat-container"] }
+    ],
+    "presets": [{ "label": "Only what I search for", "features": ["shorts", "home", "related", "comments", "live"] }]
+  },
+  {
+    "id": "instagram", "name": "Instagram",
+    "matches": [{ "host": "instagram.com" }],
+    "exempt": ["^/(accounts|challenge|oauth|consent|legal)(/|$)"],
+    "features": [
+      { "id": "feed", "label": "Home feed", "paths": ["^/(\\?.*)?$"] },
+      { "id": "reels", "label": "Reels", "paths": ["^/reels?(/|$)", "^/[^/]+/reels?(/|$)"], "hide": ["a[href='/reels/']"] },
+      { "id": "stories", "label": "Stories", "paths": ["^/stories(/|$)"], "hide": ["a[href^='/stories/']"] },
+      { "id": "explore", "label": "Explore", "paths": ["^/explore(/|$)"], "hide": ["a[href='/explore/']"] },
+      { "id": "messages", "label": "Messages", "paths": ["^/direct(/|$)"], "home": "https://www.instagram.com/direct/inbox/" },
+      { "id": "profiles", "label": "Profiles and posts", "rest": true }
+    ],
+    "presets": [{ "label": "Only messages", "features": ["feed", "reels", "stories", "explore", "profiles"] }]
+  },
+  {
+    "id": "tiktok", "name": "TikTok",
+    "matches": [{ "host": "tiktok.com" }],
+    "exempt": ["^/(login|signup|logout|setting)"],
+    "features": [
+      { "id": "foryou", "label": "For You feed", "paths": ["^/(\\?.*)?$", "^/foryou", "^/[a-z]{2}(-[A-Za-z]{2})?/?(\\?.*)?$"] },
+      { "id": "following", "label": "Following and friends", "paths": ["^/(following|friends)"] },
+      { "id": "explore", "label": "Explore and search", "paths": ["^/(explore|search|discover|tag)"] },
+      { "id": "live", "label": "Live", "paths": ["^/live", "^/@[^/]+/live"] },
+      { "id": "messages", "label": "Messages", "paths": ["^/messages"], "home": "https://www.tiktok.com/messages" },
+      { "id": "videos", "label": "Videos and profiles", "rest": true }
+    ],
+    "presets": [{ "label": "Only messages", "features": ["foryou", "following", "explore", "live", "videos"] }]
+  },
+  {
+    "id": "facebook", "name": "Facebook",
+    "matches": [{ "host": "facebook.com" }],
+    "exempt": ["^/(messages|login|checkpoint|recover|settings|privacy|dialog|plugins|two_step_verification)"],
+    "features": [
+      { "id": "feed", "label": "Home feed", "paths": ["^/(home\\.php)?(\\?.*)?$"] },
+      { "id": "reels", "label": "Reels", "paths": ["^/reels?(/|$)", "^/share/r/"], "hide": ["a[href^='/reel/']", "a[href*='facebook.com/reel/']"] },
+      { "id": "video", "label": "Video", "paths": ["^/watch", "^/[^/]+/videos/", "^/share/v/"] },
+      { "id": "stories", "label": "Stories", "paths": ["^/stories(/|$)"], "hide": ["a[href^='/stories/']"] },
+      { "id": "groups", "label": "Groups", "paths": ["^/groups"], "home": "https://www.facebook.com/groups/feed/" },
+      { "id": "marketplace", "label": "Marketplace", "paths": ["^/marketplace"], "home": "https://www.facebook.com/marketplace/" },
+      { "id": "profiles", "label": "Profiles and pages", "rest": true }
+    ],
+    "presets": [{ "label": "No short video", "features": ["reels", "video", "stories"] }]
+  },
+  {
+    "id": "messenger", "name": "Messenger",
+    "matches": [{ "host": "messenger.com" }, { "host": "facebook.com", "path": "^/messages" }],
+    "features": []
+  },
+  {
+    "id": "whatsapp", "name": "WhatsApp",
+    "matches": [{ "host": "web.whatsapp.com" }],
+    "features": [],
+    "macApps": ["net.whatsapp.WhatsApp"], "windowsApps": ["WhatsApp.exe", "WhatsApp.Root.exe"]
+  },
+  {
+    "id": "x", "name": "X",
+    "matches": [{ "host": "x.com" }, { "host": "twitter.com" }],
+    "exempt": ["^/(login|logout|account|settings|i/flow)"],
+    "features": [
+      { "id": "feed", "label": "Home feed", "paths": ["^/(home)?(\\?.*)?$"] },
+      { "id": "explore", "label": "Explore and search", "paths": ["^/(explore|search)"], "hide": ["a[href='/explore']"] },
+      { "id": "notifications", "label": "Notifications page", "paths": ["^/notifications"], "hide": ["a[href='/notifications']"] },
+      { "id": "messages", "label": "Messages", "paths": ["^/(messages|i/chat)"], "home": "https://x.com/messages" },
+      { "id": "profiles", "label": "Profiles and posts", "rest": true }
+    ],
+    "presets": [{ "label": "Only messages", "features": ["feed", "explore", "notifications", "profiles"] }]
+  },
+  {
+    "id": "reddit", "name": "Reddit",
+    "matches": [{ "host": "reddit.com" }],
+    "exempt": ["^/(login|register|settings|account)"],
+    "features": [
+      { "id": "feed", "label": "Home feed", "paths": ["^/(best|hot|new|top|rising)?/?(\\?.*)?$"] },
+      { "id": "popular", "label": "Popular and All", "paths": ["^/r/(popular|all)(/|$)", "^/explore"] },
+      { "id": "communities", "label": "Communities and posts", "rest": true }
+    ],
+    "presets": [{ "label": "Only links I open", "features": ["feed", "popular"] }]
+  },
+  {
+    "id": "telegram", "name": "Telegram",
+    "matches": [{ "host": "web.telegram.org" }],
+    "features": [],
+    "macApps": ["ru.keepcoder.Telegram", "com.tdesktop.Telegram"], "windowsApps": ["Telegram.exe"]
+  },
+  {
+    "id": "discord", "name": "Discord",
+    "matches": [{ "host": "discord.com", "path": "^/(app|channels)" }],
+    "features": [],
+    "macApps": ["com.hnc.Discord"], "windowsApps": ["Discord.exe"]
+  }
+]

@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  One page for every ad. Sizes: wide 1280x640, square 1080x1080, story 1080x1920. Languages: en, id.
+  To render one again, from this folder, with Chrome:
+  chrome --headless --allow-file-access-from-files --window-size=1280,640 \
+    --screenshot=banner-wide-en.png "file://$PWD/banner.html?size=wide&lang=en"
+-->
+<html lang="en">
+  <meta charset="utf-8" />
+  <style>
+    @font-face { font-family: Inter; src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"); font-weight: 100 900; }
+    * { box-sizing: border-box; margin: 0; }
+    body { position: relative; overflow: hidden; width: 100vw; height: 100vh; background: #000; color: #f7f5f2; font-family: Inter; -webkit-font-smoothing: antialiased; }
+
+    /* The eclipse: a lit limb behind the window, black in front of it. */
+    .sun { position: absolute; border-radius: 50%; background: #020202; box-shadow: 0 0 0 2px #fffaf2, 0 0 46px 6px #ffe9cc8c, 0 0 190px 34px #ffdcb03d; }
+
+    .copy { position: absolute; z-index: 2; }
+    .brand { display: flex; align-items: center; gap: .6em; font-weight: 600; letter-spacing: -.01em; }
+    .brand img { height: 1.5em; }
+    h1 { font-weight: 600; letter-spacing: -.045em; line-height: .98; }
+    s { display: block; color: #8d8984; text-decoration-thickness: .055em; text-decoration-color: #f7f5f2; }
+    h1 b { display: block; font-weight: 600; }
+    .lead { color: #b9b5b0; line-height: 1.42; letter-spacing: -.01em; text-wrap: pretty; }
+    .on { font-weight: 600; }
+    .window { position: absolute; z-index: 1; overflow: hidden; border-radius: 16px; background: #000; box-shadow: 0 0 0 1px #ffffff2e, 0 40px 110px #000; }
+    .window img { display: block; width: 100%; }
+
+    .wide .sun { width: 760px; height: 760px; left: 700px; top: 54px; }
+    .wide .copy { left: 64px; top: 56px; bottom: 56px; width: 530px; display: flex; flex-direction: column; }
+    .wide .brand { font-size: 23px; }
+    .wide h1 { font-size: 86px; margin: auto 0 28px; }
+    .wide .lead { font-size: 22px; max-width: 440px; margin-bottom: auto; }
+    .wide .on { font-size: 19px; }
+    .wide .window { width: 1010px; left: 640px; top: 128px; }
+
+    .square .sun { width: 1180px; height: 1180px; left: -50px; top: 508px; }
+    .square .copy { inset: 64px 72px auto; }
+    .square .brand { font-size: 30px; }
+    .square .on { position: absolute; right: 0; top: 7px; font-size: 25px; }
+    .square h1 { font-size: 124px; margin: 52px 0 0; }
+    .square .lead { display: none; }
+    .square .window { width: 1290px; left: 72px; top: 570px; border-radius: 20px; }
+
+    .story .sun { width: 1500px; height: 1500px; left: -210px; top: 1040px; }
+    .story .copy { inset: 150px 80px auto; }
+    .story .brand { font-size: 38px; }
+    .story h1 { font-size: 138px; margin: 90px 0 44px; }
+    .story .lead { font-size: 38px; max-width: 860px; }
+    .story .on { margin-top: 30px; font-size: 32px; }
+    .story .window { width: 1560px; left: 80px; top: 1180px; border-radius: 26px; }
+  </style>
+  <body>
+    <div class="sun"></div>
+    <div class="window"><img id="shot" /></div>
+    <div class="copy">
+      <p class="brand"><img src="../brand/logo-white.svg" />Kill Distraction</p>
+      <h1><s id="off"></s><b id="keep"></b></h1>
+      <p class="lead" id="lead"></p>
+      <p class="on" id="on"></p>
+    </div>
+    <script>
+      const text = {
+        en: {
+          off: "Shorts.",
+          keep: "Keep YouTube.",
+          lead: "Block only the parts that eat your day, at the hours you choose. The rest of the site still works.",
+          on: "For Windows and Mac",
+        },
+        id: {
+          off: "Shorts.",
+          keep: "YouTube tetap jalan.",
+          lead: "Blokir hanya bagian yang menghabiskan waktu Anda, pada jam yang Anda pilih. Sisanya tetap bisa dibuka.",
+          on: "Untuk Windows dan Mac",
+        },
+      };
+      const query = new URLSearchParams(location.search);
+      const lang = query.get("lang") ?? "en";
+      document.documentElement.lang = lang;
+      document.body.className = query.get("size") ?? "wide";
+      for (const [id, value] of Object.entries(text[lang])) document.getElementById(id).textContent = value;
+      document.getElementById("shot").src = `screenshot-websites-${lang}.png`;
+    </script>
+  </body>
+</html>
