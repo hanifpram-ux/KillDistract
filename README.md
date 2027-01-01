@@ -42,8 +42,6 @@ The installers are not signed with a paid certificate yet, so the system warns y
 - **Mac**: open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
 - **Windows**: choose **More info**, then **Run anyway**.
 
-The Windows version passes its automated tests but has not been tried by hand on a Windows PC yet.
-
 ### Linux (beta)
 
 - **AppImage**: make the file executable (`chmod +x AntDist-linux.AppImage`), keep it in a place where it can stay, and open it.
@@ -94,7 +92,7 @@ npm test
 npm run build && cd src-tauri && cargo test
 ```
 
-The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.3.0` to publish them as a release.
+The **Build** workflow makes Windows and macOS installers on GitHub. Run it by hand from the Actions tab, or push a version tag such as `v0.3.1` to publish them as a release.
 
 ## Where things are
 

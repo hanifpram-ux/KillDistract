@@ -1,6 +1,6 @@
 [package]
 name = "antdist"
-version = "0.3.0"
+version = "0.3.1"
 description = "Blocks distractions: sites, parts of sites, ads and desktop apps"
 edition = "2024"
 

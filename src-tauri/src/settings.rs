@@ -33,8 +33,11 @@ pub struct Settings {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Widget {
-    Off,
+    /// Up to 0.3.0 "focus" was the default and got saved without being chosen.
     #[default]
+    #[serde(alias = "focus")]
+    Off,
+    #[serde(rename = "whileFocus")]
     Focus,
     Always,
 }
@@ -183,6 +186,15 @@ impl Settings {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_widget_shows_only_when_chosen() {
+        let widget = |json| serde_json::from_str::<Settings>(json).unwrap().widget;
+        assert_eq!(widget("{}"), Widget::Off);
+        assert_eq!(widget(r#"{"widget":"focus"}"#), Widget::Off);
+        assert_eq!(widget(r#"{"widget":"whileFocus"}"#), Widget::Focus);
+        assert_eq!(widget(r#"{"widget":"always"}"#), Widget::Always);
+    }
 
     #[test]
     fn strict_mode_turns_off_only_after_the_delay() {

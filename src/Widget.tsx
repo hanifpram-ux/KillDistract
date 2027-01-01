@@ -18,7 +18,7 @@ export function Widget() {
   return (
     <div
       data-tauri-drag-region
-      className="relative h-screen overflow-hidden rounded-[18px] border border-white/14 bg-[#0a0a0a] [&_*:not(button,button_*)]:pointer-events-none"
+      className="relative h-screen overflow-hidden rounded-[18px] border border-white/14 bg-[#0a0a0a] [&_*]:pointer-events-none [&_button]:pointer-events-auto"
     >
       <div className="absolute inset-x-3 top-4">
         <Horizon progress={dialProgress(timer)} />

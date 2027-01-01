@@ -40,7 +40,7 @@ export interface Settings {
   sound: boolean;
   quietFocus: boolean;
   message: string;
-  widget: "off" | "focus" | "always";
+  widget: "off" | "whileFocus" | "always";
   adblock: {
     /** Names of files in extension/adblock. */
     lists: string[];

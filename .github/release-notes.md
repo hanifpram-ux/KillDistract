@@ -2,6 +2,7 @@ Block Shorts, keep YouTube. AntDist blocks whole sites, only the parts you choos
 
 **New in 0.3**
 
+- 0.3.1: the buttons on the floating timer work, and it stays off until you turn it on in Settings.
 - Linux, as a beta: an AppImage and a `.deb`.
 
 **New in 0.2**
@@ -27,7 +28,5 @@ The installers are not signed with a paid certificate yet, so the system shows a
 
 - **Mac**: open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
 - **Windows**: choose **More info**, then **Run anyway**.
-
-The Windows version passes its automated tests but has not been tried by hand on a Windows PC yet.
 
 Ad blocking uses filter lists by AdGuard and others, under the GNU GPL v3.

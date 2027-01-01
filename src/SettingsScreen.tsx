@@ -121,7 +121,7 @@ export function SettingsScreen({ blocking }: { blocking: ReturnType<typeof useBl
               value={settings.widget}
               options={[
                 { value: "off", label: t("widgetOff") },
-                { value: "focus", label: t("widgetFocus") },
+                { value: "whileFocus", label: t("widgetFocus") },
                 { value: "always", label: t("widgetAlways") },
               ]}
               onChange={(widget) => change({ widget })}

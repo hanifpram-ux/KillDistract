@@ -262,14 +262,20 @@ fn remove_rule(shared: Shell, id: String) -> Result<Blocking, String> {
 fn save_settings(app: AppHandle, shared: Shell, settings: Settings) -> Result<Blocking, String> {
     let now_ms = shared.moment().now_ms;
     let locked = shared.focus_is_locked();
-    let plan = shared.update_config(|c| {
+    let (plan, widget) = shared.update_config(|c| {
         if locked && settings.focus != c.settings.focus {
             return Err("strictFocus".into());
         }
         c.settings = c.settings.change_to(settings, now_ms)?;
-        Ok(c.settings.focus)
+        Ok((c.settings.focus, c.settings.widget))
     })?;
     shared.update_timer(|t| t.set_plan(plan));
+    // Its close button should not wait for the next look by the watcher.
+    if widget == Widget::Off
+        && let Err(error) = show_widget(&app, false)
+    {
+        eprintln!("Could not hide the widget: {error}");
+    }
     let _ = app.emit(SETTINGS_EVENT, ());
     Ok(blocking_view(&shared))
 }
