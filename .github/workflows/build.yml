@@ -80,7 +80,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUNDLES: ${{ matrix.bundles }}
         run: |
+          # The same names in every version, so the README can link to the latest.
           shopt -s nullglob
-          for pattern in $BUNDLES; do
-            gh release upload "$GITHUB_REF_NAME" $pattern --clobber
+          for file in $BUNDLES; do
+            case "$file" in
+              *.dmg) name=AntDist-mac.dmg ;;
+              *-setup.exe) name=AntDist-windows-setup.exe ;;
+              *.msi) name=AntDist-windows.msi ;;
+            esac
+            cp "$file" "$name"
+            gh release upload "$GITHUB_REF_NAME" "$name" --clobber
           done

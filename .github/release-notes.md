@@ -2,8 +2,8 @@ Block Shorts, keep YouTube. AntDist blocks whole sites, only the parts you choos
 
 **Which file?**
 
-- **Mac** (Intel and Apple silicon): the `.dmg` file
-- **Windows**: the `-setup.exe` file, or the `.msi`. It is added a few minutes after the Mac file.
+- **Mac** (Intel and Apple silicon): `AntDist-mac.dmg`
+- **Windows**: `AntDist-windows-setup.exe`, or the `.msi`
 
 **First launch**
 

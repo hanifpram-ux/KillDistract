@@ -1,3 +1,8 @@
+<p align="center">
+  <a href="https://github.com/hanifpram-ux/AntDist/releases/latest/download/AntDist-mac.dmg"><picture><source media="(prefers-color-scheme: dark)" srcset="marketing/download-mac-dark.png"><img src="marketing/download-mac-light.png" width="320" alt="Download for Mac"></picture></a>
+  <a href="https://github.com/hanifpram-ux/AntDist/releases/latest/download/AntDist-windows-setup.exe"><picture><source media="(prefers-color-scheme: dark)" srcset="marketing/download-windows-dark.png"><img src="marketing/download-windows-light.png" width="320" alt="Download for Windows"></picture></a>
+</p>
+
 ![AntDist: block Shorts, keep YouTube](marketing/banner-wide-en.png)
 
 # AntDist
@@ -21,12 +26,9 @@ A distraction blocker for Windows and macOS. It can block a whole site, or only 
 
 ![Ad blocking](marketing/screenshot-ads-en.png)
 
-## Download
+## First launch
 
-Get the installer from the [latest release](https://github.com/hanifpram-ux/AntDist/releases/latest):
-
-- **Mac** (Intel and Apple silicon): the `.dmg` file
-- **Windows**: the `-setup.exe` file, or the `.msi`
+The Windows download is also available as an [`.msi`](https://github.com/hanifpram-ux/AntDist/releases/latest/download/AntDist-windows.msi).
 
 The installers are not signed with a paid certificate yet, so the system warns you the first time:
 
